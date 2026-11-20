@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "ask": [
+      "Skill(speckit-implement)",
+      "Edit(src/**)",
+      "Edit(tests/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "grep -q '\"skill\"[[:space:]]*:[[:space:]]*\"speckit-implement\"' && echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Iniciar o desenvolvimento de uma feature exige confirmacao do desenvolvedor.\"}}' || true",
+            "statusMessage": "Verificando trava de desenvolvimento..."
+          }
+        ]
+      }
+    ]
+  }
+}

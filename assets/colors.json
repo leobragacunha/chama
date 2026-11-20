@@ -1,0 +1,15 @@
+{
+  "brand": {
+    "flame": "#FF4F1A",
+    "ink": "#15161C",
+    "cream": "#F5F1EA"
+  },
+  "usage": {
+    "primary": "#FF4F1A",
+    "textOnLight": "#15161C",
+    "textOnDark": "#F5F1EA",
+    "backgroundLight": "#F5F1EA",
+    "backgroundDark": "#15161C",
+    "appIconBackground": "#F5F1EA"
+  }
+}
