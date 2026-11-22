@@ -19,12 +19,14 @@ Membro ──< Avaliação (atributo, nota, avaliador)
 
 ### Usuário
 Pessoa com conta no app. Pode participar de vários grupos.
-- nome, apelido, foto (opcional), contato
+- nome, e-mail, nome de usuário, telefone e senha, com os três identificadores únicos. 
+- foto opcional.
+- só o próprio usuário edita esses dados.
 
 ### Grupo
 Conjunto de amigos que jogam juntos.
-- nome, modalidade, local/horário padrão (opcional), código ou link de convite
-- pode conter várias modalidades (no MVP, somente futsal)
+- nome, modalidade, código ou link de convite
+- uma modalidade no MVP, preparado para várias
 - é no grupo que se configuram os detalhes de uma modalidade. Exemplo: um grupo pode ter 5 atributos para a modalidade futsal, e outro grupo pode ter 6 tributos, totalmente diferentes do primeiro.
 
 ### Membro
@@ -70,11 +72,12 @@ Nota dada a um membro em um atributo.
 ## Configuração da modalidade (dados, não código)
 
 ### Modalidade
-- nome, jogadores por time (em quadra), mínimo de jogadores para a partida acontecer
+- nome, jogadores por time (em quadra), mínimo de jogadores para a partida acontecer.
 - uma mesma modalidade pode ser configurada de maneiras diferentes entre grupos
 - o sistema deve oferecer uma configuração default de cada funcionalidade.
 
 Exemplos de parâmetros configuráveis em uma modalidade:
+- local e horário
 - conjunto de posições
 - conjunto de atributos por posição
 - pesos de cada atributo no cálculo de nota efetiva

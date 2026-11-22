@@ -101,7 +101,8 @@ times, e transparência mais histórico de alterações geram confiança no resu
   nova ou expandida; PATCH para esclarecimentos e ajustes de redação.
 - Toda spec e todo plano DEVEM declarar conformidade com os princípios II e III quando tocarem em modalidade ou divisão de times.
 - O "Constitution Check" de cada plano DEVE verificar todos os princípios; violações exigem justificativa explícita na seção de complexidade do plano.
-- Antes de rodar qualquer comando que consulte algum arquivo de `/speckit-input`, a IA deve pedir aprovação do desenvolvedor.
+- A leitura de `docs/` e `speckit-inputs/` é livre. Qualquer alteração nessas pastas DEVE ser
+  precedida da apresentação do diff exato ao desenvolvedor e de sua autorização explícita; a
+  autorização vale apenas para o diff aprovado, e mudanças adicionais exigem novo pedido.
 
-
-**Version**: 2.2.0 | **Ratified**: 2026-11-15 | **Last Amended**: 2026-11-20
+**Version**: 2.3.0 | **Ratified**: 2026-11-15 | **Last Amended**: 2026-11-20

@@ -10,7 +10,7 @@
 - Front-end: `?`
 - Back-end / API: `?` (ex.: backend próprio, ou BaaS como Supabase/Firebase)
 - Banco de dados: `?`
-- Autenticação: `?` (ver Q18 em `docs/05-questoes-em-aberto.md`)
+- Autenticação: `?` (ver Q18 em `docs/05-questoes-em-aberto.md` e feature 001: e-mail, nome de usuário ou telefone + senha; recuperação de senha por link no e-mail). Sugestão do desenvolvedor: Supabase Auth.
 - Hospedagem: `?`
 
 ## Restrições

@@ -130,9 +130,9 @@ App mobile nativo, PWA, ou web responsivo? (Ver `speckit-inputs/99-plan-stack.md
 ### Q18. Login — `RESOLVIDA`
 Telefone (SMS/WhatsApp), Google/Apple, e-mail? *Sugestão:* priorizar o que tiver menos atrito para o público (provavelmente Google/Apple + link de convite).
 
-**Decisão:** MVP com e-mail ou nome de usuário + senha. Para futuras implementações, o login será otimizado.
+**Decisão:** Login: "e-mail, nome de usuário ou telefone + senha; recuperação de senha por link no e-mail"
 
-### Q19. Convite para o grupo — `ABERTA`
+### Q19. Convite para o grupo — `RESOLVIDA`
 *Sugestão:* link compartilhável (para colar no WhatsApp do grupo existente).
 
 **Decisão:** seguir de acordo com a sugestão. Ao clicar no link, a pessoa é redirecionada para uma paágina de criação de perfil.

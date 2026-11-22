@@ -33,6 +33,7 @@ Grupos de amigos que jogam bola toda semana enfrentam sempre os mesmos atritos:
 3. **Justiça percebida importa.** O equilíbrio dos times precisa ser *explicável* — o grupo deve entender por que os times ficaram assim.
 4. **Avaliação sem constrangimento.** Ninguém deve se sentir exposto ou humilhado pelas notas. A avaliação terá uma abordagem leve, com motivação para melhora, e será usada somente para balancear os times.
 5. **Feito para escalar de esporte.** O núcleo (grupos, partidas, presença, atributos, divisão) é o mesmo para qualquer esporte coletivo; só muda a configuração.
+6. Oferecer uma **experiência de gamificação** do esporte. Seguindo algo parecido com Fifa Ultimate Team.
 
 ## Fora de escopo no MVP
 

@@ -3,7 +3,9 @@
     "ask": [
       "Skill(speckit-implement)",
       "Edit(src/**)",
-      "Edit(tests/**)"
+      "Edit(tests/**)",
+      "Edit(docs/**)",
+      "Edit(speckit-inputs/**)"
     ]
   },
   "hooks": {
