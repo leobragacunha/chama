@@ -58,10 +58,14 @@ o núcleo só lê a configuração que o grupo escolheu.
 - Quando há vários organizadores, vale a avaliação mais recente.
 - Toda modificação de avaliação DEVE ficar registrada (data/hora e organizador que modificou).
 - Qualquer membro PODE solicitar a um organizador a revisão de notas, a qualquer momento.
-- Dados de um grupo NUNCA DEVEM ser visíveis para quem não é membro desse grupo.
+- Dados de um grupo NUNCA DEVEM ser visíveis para quem não é membro desse grupo, com uma única
+  exceção: quem possui um convite válido (link de convite não revogado ou convite direto
+  pendente) PODE ver **apenas o nome do grupo**, para decidir se entra. Nenhum outro dado
+  (membros, notas, configuração, partidas) DEVE ser exibido antes da entrada.
 
 **Justificativa**: o grupo é formado por amigos; as notas são uma ferramenta para equilibrar os
-times, e transparência mais histórico de alterações geram confiança no resultado.
+times, e transparência mais histórico de alterações geram confiança no resultado. A exceção do
+convite evita que a pessoa confirme a entrada sem saber em qual grupo está entrando.
 
 ### VI. Mais rápido que o WhatsApp
 
@@ -105,4 +109,4 @@ times, e transparência mais histórico de alterações geram confiança no resu
   precedida da apresentação do diff exato ao desenvolvedor e de sua autorização explícita; a
   autorização vale apenas para o diff aprovado, e mudanças adicionais exigem novo pedido.
 
-**Version**: 2.3.0 | **Ratified**: 2026-11-15 | **Last Amended**: 2026-11-20
+**Version**: 2.4.0 | **Ratified**: 2026-11-15 | **Last Amended**: 2026-11-26

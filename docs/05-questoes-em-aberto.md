@@ -130,7 +130,7 @@ App mobile nativo, PWA, ou web responsivo? (Ver `speckit-inputs/99-plan-stack.md
 ### Q18. Login — `RESOLVIDA`
 Telefone (SMS/WhatsApp), Google/Apple, e-mail? *Sugestão:* priorizar o que tiver menos atrito para o público (provavelmente Google/Apple + link de convite).
 
-**Decisão:** Login: "e-mail, nome de usuário ou telefone + senha; recuperação de senha por link no e-mail"
+**Decisão:** MVP com login por e-mail ou nome de usuário + senha; recuperação de senha por link no e-mail. Telefone (login, busca), recuperação por WhatsApp e verificação por SMS ficam para o futuro, por terem custo (backlog da spec 001: BL-001 a BL-003).
 
 ### Q19. Convite para o grupo — `RESOLVIDA`
 *Sugestão:* link compartilhável (para colar no WhatsApp do grupo existente).

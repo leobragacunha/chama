@@ -2,10 +2,17 @@
   "permissions": {
     "ask": [
       "Skill(speckit-implement)",
-      "Edit(src/**)",
-      "Edit(tests/**)",
-      "Edit(docs/**)",
-      "Edit(speckit-inputs/**)"
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "PowerShell(npm *)",
+      "PowerShell(npx *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git push *)"
     ]
   },
   "hooks": {

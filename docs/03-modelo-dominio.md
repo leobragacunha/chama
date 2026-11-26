@@ -19,8 +19,8 @@ Membro ──< Avaliação (atributo, nota, avaliador)
 
 ### Usuário
 Pessoa com conta no app. Pode participar de vários grupos.
-- nome, e-mail, nome de usuário, telefone e senha, com os três identificadores únicos. 
-- foto opcional.
+- nome, e-mail, nome de usuário (opcional), foto (opcional) e senha; e-mail e nome de usuário são únicos.
+- Futuro (backlog): telefone, também único, para login e busca.
 - só o próprio usuário edita esses dados.
 
 ### Grupo

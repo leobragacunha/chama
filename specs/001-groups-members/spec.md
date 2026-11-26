@@ -30,13 +30,12 @@ Uma pessoa convidada para um grupo (ou que quer criar um) cria sua conta e entra
 
 **Acceptance Scenarios**:
 
-1. **Given** que não tenho conta, **When** me cadastro informando nome, pelo menos um contato (e-mail, telefone ou ambos) e senha — e, opcionalmente, nome de usuário e foto —, **Then** minha conta é criada.
-2. **Given** que tento me cadastrar sem e-mail e sem telefone, **When** envio o cadastro, **Then** o app impede e indica que pelo menos um dos dois é obrigatório.
-3. **Given** que tento me cadastrar com e-mail, nome de usuário ou telefone já usado por outra conta, **When** envio o cadastro, **Then** o app impede e indica o campo em conflito.
-4. **Given** que tenho conta, **When** informo e-mail, nome de usuário ou telefone junto com a senha correta, **Then** entro no app.
+1. **Given** que não tenho conta, **When** me cadastro informando nome, e-mail e senha — e, opcionalmente, nome de usuário e foto —, **Then** minha conta é criada.
+2. **Given** que tento me cadastrar sem e-mail, **When** envio o cadastro, **Then** o app impede e indica o campo obrigatório.
+3. **Given** que tento me cadastrar com e-mail ou nome de usuário já usado por outra conta, **When** envio o cadastro, **Then** o app impede e indica o campo em conflito.
+4. **Given** que tenho conta, **When** informo e-mail ou nome de usuário junto com a senha correta, **Then** entro no app.
 5. **Given** que informo credenciais incorretas, **When** tento entrar, **Then** o acesso é negado com uma mensagem genérica, sem revelar qual dado está errado.
-6. **Given** que esqueci minha senha e tenho e-mail cadastrado, **When** solicito a recuperação, **Then** recebo por e-mail um link para redefinir a senha e, após redefinir, consigo entrar com a nova senha.
-7. **Given** que esqueci minha senha e tenho apenas telefone cadastrado, **When** solicito a recuperação, **Then** recebo por WhatsApp uma mensagem com o mesmo conteúdo do e-mail (link para redefinir a senha) e, após redefinir, consigo entrar com a nova senha.
+6. **Given** que esqueci minha senha, **When** solicito a recuperação, **Then** recebo por e-mail um link para redefinir a senha e, após redefinir, consigo entrar com a nova senha.
 
 ---
 
@@ -104,12 +103,12 @@ O organizador convida contas existentes diretamente, edita a participação dos 
 
 **Acceptance Scenarios**:
 
-1. **Given** que sou organizador, **When** busco uma conta existente por e-mail, nome de usuário ou telefone e a convido, definindo se será organizador ou jogador, **Then** a pessoa recebe um convite para o grupo e, ao aceitar, entra com o papel definido.
-2. **Given** que busco um e-mail, nome de usuário ou telefone sem conta correspondente, **When** a busca termina, **Then** o app informa que a pessoa não foi encontrada e sugere enviar um link de convite.
+1. **Given** que sou organizador, **When** busco uma conta existente por e-mail ou nome de usuário e a convido, definindo se será organizador ou jogador, **Then** a pessoa recebe um convite para o grupo e, ao aceitar, entra com o papel definido.
+2. **Given** que busco um e-mail ou nome de usuário sem conta correspondente, **When** a busca termina, **Then** o app informa que a pessoa não foi encontrada e sugere enviar um link de convite.
 3. **Given** que sou organizador, **When** promovo um jogador, **Then** ele passa a ser organizador; **When** rebaixo um organizador, **Then** ele passa a ser jogador.
 4. **Given** que sou o único organizador, **When** tento me rebaixar, **Then** o app exige que eu promova outro organizador antes.
 5. **Given** que sou organizador, **When** edito um membro, **Then** posso alterar tudo que se refere à participação dele no grupo e na modalidade (papel, posição, atributos/notas e demais dados da modalidade).
-6. **Given** que sou organizador, **When** edito um membro, **Then** não consigo alterar os dados de conta dele (nome, e-mail, telefone, nome de usuário, foto).
+6. **Given** que sou organizador, **When** edito um membro, **Then** não consigo alterar os dados de conta dele (nome, e-mail, nome de usuário, foto).
 7. **Given** que sou jogador, **When** acesso outro membro, **Then** não consigo editá-lo.
 8. **Given** que removo um membro, **When** a remoção é concluída, **Then** ele deixa de ver o grupo e o histórico de partidas passadas continua consistente.
 9. **Given** que sou organizador e há outro organizador no grupo, **When** removo esse outro organizador, **Then** ele é removido diretamente, sem precisar ser rebaixado antes.
@@ -142,8 +141,8 @@ O usuário edita os próprios dados de conta, e a alteração vale em todos os s
 
 **Acceptance Scenarios**:
 
-1. **Given** que estou logado, **When** altero meu nome, e-mail, telefone, nome de usuário ou foto, **Then** a alteração aparece em todos os grupos de que participo.
-2. **Given** que tento usar um e-mail, nome de usuário ou telefone já usado por outra conta, **When** salvo, **Then** o app impede e indica o campo em conflito.
+1. **Given** que estou logado, **When** altero meu nome, e-mail, nome de usuário ou foto, **Then** a alteração aparece em todos os grupos de que participo.
+2. **Given** que tento usar um e-mail ou nome de usuário já usado por outra conta, **When** salvo, **Then** o app impede e indica o campo em conflito.
 3. **Given** que estou logado e não sou o único organizador de nenhum grupo, **When** excluo minha conta e confirmo, **Then** meus dados pessoais são apagados, deixo de participar de todos os grupos e, no histórico de partidas, apareço como "usuário removido".
 4. **Given** que sou o único organizador de algum grupo, **When** tento excluir minha conta, **Then** o app impede e indica em quais grupos preciso promover outro organizador antes.
 
@@ -167,7 +166,7 @@ Um usuário participa de mais de um grupo (ex.: futsal da firma e da faculdade) 
 
 ### User Story 9 - Configurar a modalidade do grupo (Priority: P2)
 
-O organizador ajusta a configuração da modalidade do grupo (local e horário habituais, atributos, pesos, escala de notas, vagas por partida, número de times, demais parâmetros), partindo da configuração padrão.
+O organizador ajusta a configuração da modalidade do grupo (local e horário habituais, atributos, pesos, escala de notas, vagas por partida, número de times e máximo de goleiros — os parâmetros listados no FR-025a), partindo da configuração padrão.
 
 **Why this priority**: Permite que o app reflita o jeito de cada turma jogar; o grupo já funciona com a configuração padrão.
 
@@ -235,7 +234,7 @@ O organizador solicita a exclusão do grupo e de tudo associado a ele, com confi
 - Atributo excluído e depois recriado com o mesmo nome: é tratado como atributo novo (nota padrão para todos e sinalização "não avaliado").
 - Exclusão de membro ou do grupo enquanto há partidas futuras agendadas: [tratado na feature 002 — partidas]; nesta feature, o histórico passado permanece consistente.
 - Configuração da modalidade alterada enquanto um membro está inativo (ex.: atributo adicionado, escala trocada): as mesmas regras (FR-027 a FR-030) valem para perfis inativos, para que fiquem coerentes ao serem reativados.
-- Usuário que excluiu a conta tenta se cadastrar de novo com o mesmo e-mail ou telefone: é tratado como conta nova, sem vínculo com grupos ou histórico anteriores.
+- Usuário que excluiu a conta tenta se cadastrar de novo com o mesmo e-mail: é tratado como conta nova, sem vínculo com grupos ou histórico anteriores.
 - Duas pessoas tentam se cadastrar com o mesmo identificador ao mesmo tempo: apenas uma conta é criada; a outra recebe a indicação de conflito.
 
 ## Requirements *(mandatory)*
@@ -244,12 +243,12 @@ O organizador solicita a exclusão do grupo e de tudo associado a ele, com confi
 
 **Conta e acesso**
 
-- **FR-001**: O sistema MUST permitir o cadastro com nome, pelo menos um contato (e-mail, telefone ou ambos), senha e, opcionalmente, nome de usuário e foto; o cadastro sem e-mail e sem telefone MUST ser recusado.
-- **FR-002**: O sistema MUST garantir que e-mail, nome de usuário e telefone sejam únicos entre todas as contas.
-- **FR-003**: O sistema MUST permitir login com e-mail, nome de usuário ou telefone, junto com a senha.
+- **FR-001**: O sistema MUST permitir o cadastro com nome, e-mail (obrigatório), senha e, opcionalmente, nome de usuário e foto.
+- **FR-002**: O sistema MUST garantir que e-mail e nome de usuário sejam únicos entre todas as contas.
+- **FR-003**: O sistema MUST permitir login com e-mail ou nome de usuário, junto com a senha.
 - **FR-004**: O sistema MUST negar login com credenciais inválidas usando mensagem genérica, sem indicar qual dado está incorreto.
-- **FR-005**: O sistema MUST permitir a redefinição de senha por meio de um link enviado por e-mail, quando houver e-mail cadastrado, ou por mensagem de WhatsApp com o mesmo conteúdo, quando houver apenas telefone.
-- **FR-006**: Somente o próprio usuário MUST poder editar seus dados de conta (nome, e-mail, telefone, nome de usuário, foto); as alterações MUST refletir em todos os grupos de que participa.
+- **FR-005**: O sistema MUST permitir a redefinição de senha por meio de um link enviado ao e-mail cadastrado.
+- **FR-006**: Somente o próprio usuário MUST poder editar seus dados de conta (nome, e-mail, nome de usuário, foto); as alterações MUST refletir em todos os grupos de que participa.
 - **FR-036**: O usuário MUST poder excluir a própria conta pelo app, após confirmação; os dados pessoais MUST ser apagados, as participações em grupos encerradas e o histórico de partidas MUST exibi-lo como "usuário removido". A exclusão MUST ser bloqueada enquanto ele for o único organizador de algum grupo.
 
 **Grupos**
@@ -267,14 +266,14 @@ O organizador solicita a exclusão do grupo e de tudo associado a ele, com confi
 - **FR-014**: Ao abrir um link válido, a pessoa MUST passar por cadastro ou login, conforme o caso, e depois por uma página de confirmação; ao confirmar, MUST tornar-se membro com papel de jogador.
 - **FR-015**: Abrir um link sendo já membro MUST NOT criar novo vínculo; apenas leva ao grupo.
 - **FR-016**: Link revogado, ou de grupo excluído, MUST negar o acesso e exibir mensagem de link inválido, orientando a procurar o organizador.
-- **FR-017**: Organizadores MUST poder convidar diretamente contas existentes, buscando-as por e-mail, nome de usuário ou telefone, e definindo o papel (organizador ou jogador) no convite; a pessoa entra no grupo ao aceitar.
+- **FR-017**: Organizadores MUST poder convidar diretamente contas existentes, buscando-as por e-mail ou nome de usuário, e definindo o papel (organizador ou jogador) no convite; a pessoa entra no grupo ao aceitar.
 - **FR-018**: Membros removidos MUST NOT conseguir voltar ao grupo por links de convite; só voltam por convite direto de um organizador. Membros que saíram por conta própria MUST poder voltar por qualquer link válido.
 - **FR-019**: Organizadores MUST poder promover jogadores a organizador e rebaixar organizadores a jogador, respeitando o FR-010.
 - **FR-020**: Organizadores MUST poder editar os dados de participação de qualquer membro no grupo e na modalidade (papel, posição, atributos/notas e demais dados da modalidade), mas MUST NOT poder editar dados de conta (FR-006). Jogadores MUST NOT editar outros membros.
 - **FR-021**: Organizadores MUST poder remover qualquer membro, inclusive outros organizadores (diretamente, sem rebaixar antes, respeitando o FR-010), e membros MUST poder sair do grupo; em ambos os casos, o histórico de partidas passadas MUST permanecer consistente.
 - **FR-037**: Ao sair ou ser removido, o perfil de membro MUST ser mantido como inativo (invisível na lista de membros ativos); ao voltar ao grupo, o perfil MUST ser reativado com as notas e os dados da modalidade preservados e o papel de jogador, salvo se o convite direto definir outro papel.
 - **FR-022**: Membros MUST ver a lista de membros ativos do grupo e o papel de cada um.
-- **FR-023**: Somente membros MUST poder ver dados do grupo.
+- **FR-023**: Somente membros MUST poder ver dados do grupo. Única exceção (constituição, princípio V): quem possui um convite válido (link não revogado ou convite direto pendente) MUST ver apenas o nome do grupo na página de confirmação ou na lista de convites pendentes; nenhum outro dado é exibido antes da entrada.
 - **FR-024**: Um usuário MUST poder ser membro de vários grupos e alternar entre eles; atributos e avaliações MUST ser isolados por membro, em cada combinação de grupo e modalidade, e nunca globais.
 
 **Configuração da modalidade**
@@ -298,14 +297,15 @@ O organizador solicita a exclusão do grupo e de tudo associado a ele, com confi
 
 ### Key Entities *(include if feature involves data)*
 
-- **Conta (Usuário)**: pessoa com acesso ao app. Nome, e-mail e/ou telefone, nome de usuário (opcional), foto (opcional), senha. Identificadores únicos. Editável apenas pelo próprio usuário. Pode ser membro de vários grupos.
+- **Conta (Usuário)**: pessoa com acesso ao app. Nome, e-mail, nome de usuário (opcional), foto (opcional), senha. Identificadores únicos. Editável apenas pelo próprio usuário. Pode ser membro de vários grupos.
 - **Grupo**: conjunto privado de pessoas que jogam juntas. Nome, descrição (opcional). No MVP, possui exatamente uma Modalidade do grupo.
-- **Modalidade do grupo**: vínculo entre um grupo e uma modalidade (no MVP, futsal), com a configuração própria do grupo: local e horário habituais, atributos, pesos, escala de notas, vagas por partida, número de times e demais parâmetros. Nasce da configuração padrão do sistema.
+- **Modalidade do grupo**: vínculo entre um grupo e uma modalidade (no MVP, futsal), com a configuração própria do grupo: local e horário habituais, atributos, pesos, escala de notas, vagas por partida, número de times e máximo de goleiros (FR-025a). Nasce da configuração padrão do sistema.
 - **Configuração padrão da modalidade**: valores iniciais definidos pelo sistema para cada modalidade (para futsal, ver FR-025a); não é alterada pelos grupos.
 - **Membro**: vínculo Conta ↔ Grupo. Papel (organizador ou jogador), situação (ativo; inativo por remoção ou saída — perfil preservado e reativável). Possui dados de participação por modalidade do grupo (posição, notas por atributo, sinalização "não avaliado").
 - **Link de convite**: link compartilhável de um grupo, gerado por um organizador; ativo ou revogado; não expira.
 - **Convite direto**: convite de um organizador para uma conta específica, com papel definido; pendente, aceito ou recusado.
 - **Pedido de exclusão**: solicitação de exclusão de uma modalidade do grupo ou do grupo; registra quem solicitou e a resposta de cada organizador; pendente, concluído ou cancelado.
+- **Histórico de alterações de notas**: registro de cada criação ou mudança de nota — membro, atributo, valor anterior, valor novo, quem alterou (organizador ou sistema), quando e motivo (edição manual, atributo adicionado, mudança de escala). Somente leitura; exigido pela constituição (princípio V).
 
 ## Success Criteria *(mandatory)*
 
@@ -322,8 +322,7 @@ O organizador solicita a exclusão do grupo e de tudo associado a ele, com confi
 ## Assumptions
 
 - **Conversão de escala**: "proporcional" significa manter a mesma fração do valor máximo da escala (ex.: 60/100 → 3/5), de forma consistente com a nota padrão de 60% do máximo. O resultado é arredondado para o inteiro mais próximo; empates (x,5) arredondam para cima. A nota padrão também é arredondada (ex.: 60% de 5 = 3).
-- **Recuperação por WhatsApp**: envio apenas do link de redefinição; não há verificação de telefone nem login por código (continuam fora de escopo). Exige um canal de envio de mensagens de WhatsApp, a ser definido no plano.
-- **Contas com e-mail e telefone**: a recuperação usa o e-mail.
+- **Custo zero no MVP**: funcionalidades que dependam de serviço pago não são implementadas agora; ficam registradas na seção Backlog abaixo.
 - **Pedido de exclusão**: não expira; o grupo segue funcionando normalmente enquanto o pedido está pendente; quem solicitou pode cancelar o pedido a qualquer momento antes da conclusão.
 - **Organizadores considerados na exclusão**: valem os organizadores atuais no momento da última confirmação (promovidos depois do pedido também precisam confirmar; rebaixados ou removidos deixam de contar).
 - **Convite direto**: aparece para a pessoa convidada dentro do app; notificações push ficam fora do MVP.
@@ -331,12 +330,22 @@ O organizador solicita a exclusão do grupo e de tudo associado a ele, com confi
 - **Modalidades disponíveis**: o sistema mantém o catálogo de modalidades e suas configurações padrão; organizadores escolhem e personalizam, mas não criam novas modalidades no MVP.
 - **Histórico consistente**: partidas passadas continuam mostrando os participantes, mesmo que tenham saído ou sido removidos.
 - **Mensagens de login**: credenciais inválidas recebem mensagem genérica por segurança.
-- **Fora de escopo**: grupos públicos/descobríveis; mais de uma modalidade por grupo e modalidades diferentes de futsal (a estrutura suporta, a interface não oferece); login social e login sem senha; verificação do telefone por SMS; chat no grupo; recuperação de modalidades ou grupos excluídos.
+- **Fora de escopo**: grupos públicos/descobríveis; mais de uma modalidade por grupo e modalidades diferentes de futsal (a estrutura suporta, a interface não oferece); login social e login sem senha; telefone na conta (ver Backlog); chat no grupo; recuperação de modalidades ou grupos excluídos.
 - **Dependências**: features 002 (partidas e presença), 003 (avaliação de jogadores) e 004 (divisão de times) dependem desta; o uso das notas e da configuração nessas features será especificado nelas.
+- **Solicitação de revisão de notas** (constituição, princípio V: "qualquer membro pode solicitar a um organizador a revisão de notas"): não faz parte desta feature; DEVE ser especificada na feature 003 (avaliação de jogadores).
+
+## Backlog (implementação futura)
+
+Itens retirados do MVP, a implementar quando houver orçamento ou necessidade. A estrutura deve permitir adicioná-los sem retrabalho no núcleo.
+
+- **BL-001 — Telefone na conta**: telefone como dado opcional do cadastro, único entre contas, editável apenas pelo próprio usuário; usado para login (telefone + senha) e para busca de contas no convite direto. Motivo do adiamento: cadastro e login por telefone normalmente exigem verificação por SMS, que tem custo.
+- **BL-002 — Recuperação de senha por WhatsApp**: para contas com telefone, enviar por WhatsApp o mesmo link de redefinição enviado por e-mail. Depende do BL-001. Motivo do adiamento: envio de mensagens por WhatsApp tem custo por mensagem.
+- **BL-003 — Verificação de telefone por SMS**: confirmar a posse do telefone no cadastro. Depende do BL-001. Motivo do adiamento: custo de SMS.
+- **BL-007 — Requisitos mínimos de senha**: definir regras próprias de senha (tamanho mínimo, complexidade, mensagens de força). No MVP vale apenas o mínimo exigido pelo provedor de autenticação. Motivo do adiamento: decisão de produto em aberto.
 
 ## Constitution Alignment
 
 - **Princípio II (núcleo agnóstico, configurável por grupo)**: conforme. Todo parâmetro de modalidade (atributos, pesos, escala, vagas, número de times, local/horário) é configuração do grupo derivada de um padrão do sistema; nada é regra fixa de futsal. A estrutura suporta várias modalidades por grupo (FR-008).
 - **Princípio III (algoritmo de divisão)**: não aplicável diretamente; esta feature não toca na divisão de times, apenas fornece a configuração que ela consumirá.
-- **Princípio V (avaliações transparentes e auditáveis)**: conforme. Apenas organizadores editam notas (FR-020); dados do grupo são invisíveis a não membros (FR-023).
+- **Princípio V (avaliações transparentes e auditáveis)**: conforme. Apenas organizadores editam notas (FR-020); dados do grupo são invisíveis a não membros, exceto o nome do grupo para quem tem convite válido (FR-023, conforme a v2.4.0 da constituição); toda alteração de nota é registrada (Histórico de alterações de notas).
 - **Restrição de permissões mínimas**: conforme. Apenas organizadores convidam, configuram a modalidade e solicitam exclusões (FR-013, FR-026, FR-031).

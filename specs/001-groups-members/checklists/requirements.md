@@ -31,6 +31,6 @@
 
 ## Notes
 
-- Clarificações resolvidas em 2026-11-22: Q1 pelo menos um contato (e-mail e/ou telefone); Q2 recuperação por WhatsApp para contas só com telefone; Q3 notas inteiras, arredondamento para o mais próximo.
+- Clarificações resolvidas em 2026-11-22: Q1/Q2 substituídas em 2026-11-25 (custo zero): MVP somente com e-mail; telefone, recuperação por WhatsApp e verificação por SMS movidos para o Backlog (BL-001 a BL-003); Q3 notas inteiras, arredondamento para o mais próximo.
 - Success criteria SC-101..SC-103 do input foram reescritos como SC-004..SC-006 com métricas mensuráveis.
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
