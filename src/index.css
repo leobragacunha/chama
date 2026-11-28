@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Fonte da marca para títulos (T010, docs/00-marca.md): Bricolage Grotesque Bold.
+ * Licença OFL em public/fonts/OFL.txt. Só existe o peso Bold, por isso fica restrita a títulos;
+ * o texto corrido usa a fonte do sistema (mais legível em tamanhos pequenos e sem download).
+ */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/BricolageGrotesque-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  /* Mostra o título na hora com a fonte do sistema e troca quando a da marca carregar */
+  font-display: swap;
+}
+
+/*
+ * Tema do Chama (shadcn/ui + Tailwind v4).
+ * Cores da marca vêm de assets/colors.json:
+ *   flame #FF4F1A (primária) · ink #15161C · cream #F5F1EA
+ * Acessibilidade: texto sobre o laranja usa ink (contraste ~5,8:1). Cream sobre laranja
+ * ficaria abaixo do mínimo recomendado (~2,7:1), por isso não é usado para texto.
+ */
+
+:root {
+  --radius: 0.75rem;
+
+  --brand-flame: #ff4f1a;
+  --brand-ink: #15161c;
+  --brand-cream: #f5f1ea;
+
+  --background: var(--brand-cream);
+  --foreground: var(--brand-ink);
+  --card: #fbf9f5;
+  --card-foreground: var(--brand-ink);
+  --popover: #fbf9f5;
+  --popover-foreground: var(--brand-ink);
+  --primary: var(--brand-flame);
+  --primary-foreground: var(--brand-ink);
+  --secondary: #eae4da;
+  --secondary-foreground: var(--brand-ink);
+  --muted: #eae4da;
+  --muted-foreground: #5b5a61;
+  --accent: #eae4da;
+  --accent-foreground: var(--brand-ink);
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
+  --border: #ddd5c8;
+  --input: #ddd5c8;
+  --ring: var(--brand-flame);
+}
+
+.dark {
+  --background: var(--brand-ink);
+  --foreground: var(--brand-cream);
+  --card: #1e1f27;
+  --card-foreground: var(--brand-cream);
+  --popover: #1e1f27;
+  --popover-foreground: var(--brand-cream);
+  --primary: var(--brand-flame);
+  --primary-foreground: var(--brand-ink);
+  --secondary: #2a2b34;
+  --secondary-foreground: var(--brand-cream);
+  --muted: #2a2b34;
+  --muted-foreground: #a9a6a0;
+  --accent: #2a2b34;
+  --accent-foreground: var(--brand-cream);
+  --destructive: #ef5350;
+  --destructive-foreground: var(--brand-ink);
+  --border: #2f303a;
+  --input: #2f303a;
+  --ring: var(--brand-flame);
+}
+
+@theme inline {
+  --color-flame: var(--brand-flame);
+  --color-ink: var(--brand-ink);
+  --color-cream: var(--brand-cream);
+
+  /* Classe utilitária `font-heading` */
+  --font-heading: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}

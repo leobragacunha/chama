@@ -342,6 +342,7 @@ Itens retirados do MVP, a implementar quando houver orçamento ou necessidade. A
 - **BL-002 — Recuperação de senha por WhatsApp**: para contas com telefone, enviar por WhatsApp o mesmo link de redefinição enviado por e-mail. Depende do BL-001. Motivo do adiamento: envio de mensagens por WhatsApp tem custo por mensagem.
 - **BL-003 — Verificação de telefone por SMS**: confirmar a posse do telefone no cadastro. Depende do BL-001. Motivo do adiamento: custo de SMS.
 - **BL-007 — Requisitos mínimos de senha**: definir regras próprias de senha (tamanho mínimo, complexidade, mensagens de força). No MVP vale apenas o mínimo exigido pelo provedor de autenticação. Motivo do adiamento: decisão de produto em aberto.
+- **BL-008 — Proteção contra força bruta por conta**: limitar tentativas de login por conta (não só por IP), com espera progressiva ou CAPTCHA. Motivo do adiamento: o provedor só limita por IP, e a proteção por conta está fora do escopo do MVP (spike-notes da T001).
 
 ## Constitution Alignment
 

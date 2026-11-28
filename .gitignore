@@ -5,12 +5,23 @@
 .env
 .env.*
 !.env.example
+# (o padrão acima já cobre o .env.local, onde ficam URL e chave do Supabase em desenvolvimento)
+
+# Supabase CLI: estado local gerado pelo `supabase start` (.temp guarda chaves geradas!)
+supabase/.temp/
+supabase/.branches/
 
 # Dependências e builds (ajustar após definir a stack no /speckit-plan)
 node_modules/
 dist/
 build/
 coverage/
+
+# Playwright (relatórios, capturas e gravações geradas pelos testes E2E)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
 
 # Logs
 *.log

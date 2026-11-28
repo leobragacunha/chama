@@ -36,16 +36,16 @@ seja implementada e testada de forma independente.
 
 **Purpose**: inicializar o projeto e confirmar os riscos externos antes de investir no código.
 
-- [ ] T001 Spike de riscos externos (research R3, R6, R7): confirmar (a) política de pausa do Supabase gratuito, (b) limite de tentativas de login quando chamado por Edge Function, (c) restrições do SMTP padrão do Supabase e cadastro de remetente gratuito no Brevo; registrar conclusões e ajustes necessários em specs/001-groups-members/spike-notes.md
-- [ ] T002 Inicializar projeto Vite + React 19 + TypeScript em modo estrito (`"strict": true`) com React Router e TanStack Query em package.json, tsconfig.json, vite.config.ts, index.html, src/main.tsx
-- [ ] T003 [P] Configurar Tailwind CSS v4 e shadcn/ui (components.json, src/index.css) com tokens da marca de assets/colors.json — flame `#FF4F1A` (primária), ink `#15161C` (texto claro/fundo escuro), cream `#F5F1EA` (fundo claro/texto escuro)
-- [ ] T004 [P] Configurar ESLint + Prettier em eslint.config.js e .prettierrc, com regra `no-restricted-imports` bloqueando `@supabase/supabase-js` fora de `src/data/supabase/**` e bloqueando imports de `react`, `src/app/**` e `src/data/**` dentro de `src/domain/**`
-- [ ] T005 [P] Configurar Vitest com projetos separados `unit`, `property` e `integration` em vitest.config.ts, instalar fast-check, e scripts `test`, `test:unit`, `test:integration` em package.json
-- [ ] T006 [P] Configurar Playwright em playwright.config.ts (navegadores Chromium e WebKit móvel) e script `test:e2e` em package.json
-- [ ] T007 Inicializar Supabase local em supabase/config.toml: confirmação de e-mail no cadastro DESATIVADA (research R7), URL de redirecionamento para `/redefinir-senha`, servidor de e-mail local habilitado
-- [ ] T008 [P] Criar .env.example (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) e garantir `.env.local` e `supabase/.temp` no .gitignore
-- [ ] T009 [P] Configurar PWA com vite-plugin-pwa em vite.config.ts: manifesto em pt-BR, nome "Chama", ícones de assets/app-icon/ e assets/favicon/, `theme_color` `#FF4F1A`, `background_color` `#F5F1EA`
-- [ ] T010 [P] Copiar assets/fonts/BricolageGrotesque-Bold.ttf para public/fonts/ e declarar `@font-face` para títulos em src/index.css
+- [X] T001 Spike de riscos externos (research R3, R6, R7): confirmar (a) política de pausa do Supabase gratuito, (b) limite de tentativas de login quando chamado por Edge Function, (c) restrições do SMTP padrão do Supabase e cadastro de remetente gratuito no Brevo; registrar conclusões e ajustes necessários em specs/001-groups-members/spike-notes.md
+- [X] T002 Inicializar projeto Vite + React 19 + TypeScript em modo estrito (`"strict": true`) com React Router e TanStack Query em package.json, tsconfig.json, vite.config.ts, index.html, src/main.tsx
+- [X] T003 [P] Configurar Tailwind CSS v4 e shadcn/ui (components.json, src/index.css) com tokens da marca de assets/colors.json — flame `#FF4F1A` (primária), ink `#15161C` (texto claro/fundo escuro), cream `#F5F1EA` (fundo claro/texto escuro)
+- [X] T004 [P] Configurar ESLint + Prettier em eslint.config.js e .prettierrc, com regra `no-restricted-imports` bloqueando `@supabase/supabase-js` fora de `src/data/supabase/**` e bloqueando imports de `react`, `src/app/**` e `src/data/**` dentro de `src/domain/**`
+- [X] T005 [P] Configurar Vitest com projetos separados `unit`, `property` e `integration` em vitest.config.ts, instalar fast-check, e scripts `test`, `test:unit`, `test:integration` em package.json
+- [X] T006 [P] Configurar Playwright em playwright.config.ts (navegadores Chromium e WebKit móvel) e script `test:e2e` em package.json
+- [X] T007 Inicializar Supabase local em supabase/config.jsonc: confirmação de e-mail no cadastro DESATIVADA (research R7), URL de redirecionamento para `/redefinir-senha`, servidor de e-mail local habilitado (nota: o Supabase CLI 3.x gera `config.jsonc` no lugar do antigo `config.toml`)
+- [X] T008 [P] Criar .env.example (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`) e garantir `.env.local`, `supabase/.temp` e `supabase/.branches` no .gitignore (nota: usa a chave publicável `sb_publishable_...`, que substitui a antiga "anon key")
+- [X] T009 [P] Configurar PWA com vite-plugin-pwa em vite.config.ts: manifesto em pt-BR, nome "Chama", ícones de assets/app-icon/ e assets/favicon/, `theme_color` `#FF4F1A`, `background_color` `#F5F1EA`
+- [X] T010 [P] Copiar assets/fonts/BricolageGrotesque-Bold.ttf (e a licença OFL.txt) para public/fonts/ e declarar `@font-face` para títulos em src/index.css
 
 ---
 
@@ -59,7 +59,7 @@ seja implementada e testada de forma independente.
 
 - [ ] T011 [P] Criar `DomainError` e a lista fechada de códigos (`INVALID_CREDENTIALS`, `EMAIL_TAKEN`, `USERNAME_TAKEN`, `VALIDATION_FAILED`, `NOT_A_MEMBER`, `FORBIDDEN`, `LAST_ORGANIZER`, `SOLE_ORGANIZER`, `INVITE_INVALID`, `MEMBER_REMOVED`, `ALREADY_MEMBER`, `ONLY_MODALITY`, `DELETION_PENDING`) em src/domain/errors.ts
 - [ ] T012 [P] Declarar as portas `AuthPort`, `AccountPort`, `GroupPort`, `MembershipPort`, `InvitePort`, `ModalityConfigPort`, `DeletionPort` e seus tipos exatamente como em contracts/data-layer.md, em src/data/ports.ts
-- [ ] T013 Criar o cliente Supabase (lê `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY`) em src/data/supabase/client.ts
+- [ ] T013 Criar o cliente Supabase (lê `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY`) em src/data/supabase/client.ts
 - [ ] T014 Mapear erros do Postgres/Auth/Edge Functions para `DomainError` (inclui violação de unicidade de `email` → `EMAIL_TAKEN` e de `username` → `USERNAME_TAKEN`) em src/data/supabase/errors.ts
 - [ ] T015 Criar o registro de adaptadores (fábrica que entrega as implementações Supabase das portas, para trocar por outro back-end no futuro) em src/data/index.ts
 
@@ -114,9 +114,9 @@ seja implementada e testada de forma independente.
 ### Implementation for User Story 1
 
 - [ ] T042 [P] [US1] Implementar validação de cadastro e de nome de usuário em src/domain/account/validation.ts
-- [ ] T043 [US1] Edge Function `login`: recebe `{ identifier, password }`; se não contiver "@", resolve o e-mail pelo `username` no servidor; autentica e devolve a sessão; qualquer falha responde a mesma mensagem genérica (research R6) em supabase/functions/login/index.ts
+- [ ] T043 [US1] Edge Function `login`: recebe `{ identifier, password }`; se não contiver "@", resolve o e-mail pelo `username` no servidor; autentica chamando o Auth com a chave secreta (só no servidor) e o cabeçalho `Sb-Forwarded-For` com o IP real do cliente, para o limite de tentativas valer por usuário e não pelo IP da função (spike-notes, item b); devolve a sessão; qualquer falha responde a mesma mensagem genérica (research R6) em supabase/functions/login/index.ts
 - [ ] T044 [US1] Implementar `AuthPort` (signUp, signIn via função `login`, signOut, requestPasswordReset sempre com sucesso aparente, completePasswordReset, currentSession, onSessionChange) em src/data/supabase/auth.ts
-- [ ] T045 [P] [US1] Modelo de e-mail de recuperação de senha em pt-BR em supabase/templates/recovery.html, referenciado em supabase/config.toml
+- [ ] T045 [P] [US1] Modelo de e-mail de recuperação de senha em pt-BR em supabase/templates/recovery.html, referenciado em supabase/config.jsonc (vale no ambiente local; em produção, o modelo só pode ser editado depois de configurar o SMTP do Brevo — spike-notes, item c)
 - [ ] T046 [P] [US1] Página de cadastro (nome, e-mail, senha, nome de usuário opcional; erros por campo) em src/app/routes/signup.tsx
 - [ ] T047 [P] [US1] Página de login (campo único "e-mail ou nome de usuário" + senha) em src/app/routes/login.tsx
 - [ ] T048 [P] [US1] Páginas de recuperação e redefinição de senha em src/app/routes/forgot-password.tsx e src/app/routes/reset-password.tsx
@@ -340,13 +340,13 @@ seja implementada e testada de forma independente.
 
 ## Phase 14: Polish & Cross-Cutting Concerns
 
-- [ ] T114 [P] Workflow agendado de manutenção do Supabase gratuito ativo (consulta leve a cada poucos dias; segredos no GitHub) em .github/workflows/supabase-keepalive.yml
+- [ ] T114 [P] Workflow agendado de manutenção do Supabase gratuito ativo: a cada 3 dias, executar uma **consulta real no banco** (ex.: `select` em uma tabela pequena via API REST com a chave pública) — um "ping" HTTP não conta como atividade (spike-notes, item a); segredos no GitHub; em .github/workflows/supabase-keepalive.yml
 - [ ] T115 [P] Workflow de CI com lint, testes de unidade/propriedade e build em cada push em .github/workflows/ci.yml
 - [ ] T116 [P] Roteamento SPA no Cloudflare Pages (redirecionar todas as rotas para index.html) em public/_redirects
 - [ ] T117 [P] Revisão de acessibilidade e uso em tela de celular (rótulos, foco, contraste com as cores da marca, alvos de toque) nas páginas de src/app/routes/
 - [ ] T118 Revisão de segurança: conferir que toda tabela tem RLS ativa, que funções SECURITY DEFINER têm `search_path` fixo e que nenhum e-mail de terceiro sai do banco; registrar em specs/001-groups-members/security-review.md
-- [ ] T119 [P] Documentar configuração de produção (SMTP do Brevo, modelos de e-mail pt-BR, Cloudflare Pages, `supabase db push`, workflow de manutenção) e comandos do dia a dia no README.md
-- [ ] T120 Executar todos os cenários de specs/001-groups-members/quickstart.md e registrar o resultado
+- [ ] T119 [P] Documentar configuração de produção e comandos do dia a dia no README.md, incluindo a ordem obrigatória do e-mail (configurar SMTP do Brevo → editar modelos pt-BR → testar entrega no Gmail e no Outlook), a habilitação do repasse de IP (`Sb-Forwarded-For`) no projeto Supabase, Cloudflare Pages, `supabase db push` e o workflow de manutenção (spike-notes, itens b e c)
+- [ ] T120 Executar todos os cenários de specs/001-groups-members/quickstart.md e registrar o resultado, incluindo o teste de entrega real do e-mail de recuperação para contas Gmail e Outlook (conferir caixa de entrada vs. spam e o cabeçalho `Authentication-Results`; se rejeitado, acionar BL-004 — spike-notes, item c)
 
 ---
 
