@@ -57,11 +57,11 @@ seja implementada e testada de forma independente.
 
 ### Contratos e erros
 
-- [ ] T011 [P] Criar `DomainError` e a lista fechada de códigos (`INVALID_CREDENTIALS`, `EMAIL_TAKEN`, `USERNAME_TAKEN`, `VALIDATION_FAILED`, `NOT_A_MEMBER`, `FORBIDDEN`, `LAST_ORGANIZER`, `SOLE_ORGANIZER`, `INVITE_INVALID`, `MEMBER_REMOVED`, `ALREADY_MEMBER`, `ONLY_MODALITY`, `DELETION_PENDING`) em src/domain/errors.ts
-- [ ] T012 [P] Declarar as portas `AuthPort`, `AccountPort`, `GroupPort`, `MembershipPort`, `InvitePort`, `ModalityConfigPort`, `DeletionPort` e seus tipos exatamente como em contracts/data-layer.md, em src/data/ports.ts
-- [ ] T013 Criar o cliente Supabase (lê `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY`) em src/data/supabase/client.ts
-- [ ] T014 Mapear erros do Postgres/Auth/Edge Functions para `DomainError` (inclui violação de unicidade de `email` → `EMAIL_TAKEN` e de `username` → `USERNAME_TAKEN`) em src/data/supabase/errors.ts
-- [ ] T015 Criar o registro de adaptadores (fábrica que entrega as implementações Supabase das portas, para trocar por outro back-end no futuro) em src/data/index.ts
+- [X] T011 [P] Criar `DomainError` e a lista fechada de códigos (`INVALID_CREDENTIALS`, `EMAIL_TAKEN`, `USERNAME_TAKEN`, `VALIDATION_FAILED`, `NOT_A_MEMBER`, `FORBIDDEN`, `LAST_ORGANIZER`, `SOLE_ORGANIZER`, `INVITE_INVALID`, `MEMBER_REMOVED`, `ALREADY_MEMBER`, `ONLY_MODALITY`, `DELETION_PENDING`) em src/domain/errors.ts
+- [X] T012 [P] Declarar as portas `AuthPort`, `AccountPort`, `GroupPort`, `MembershipPort`, `InvitePort`, `ModalityConfigPort`, `DeletionPort` e seus tipos exatamente como em contracts/data-layer.md, em src/data/ports.ts
+- [X] T013 Criar o cliente Supabase (lê `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY`) em src/data/supabase/client.ts
+- [X] T014 Mapear erros do Postgres/Auth/Edge Functions para `DomainError` (inclui violação de unicidade de `email` → `EMAIL_TAKEN` e de `username` → `USERNAME_TAKEN`) em src/data/supabase/errors.ts
+- [X] T015 Criar o registro de adaptadores (fábrica que entrega as implementações Supabase das portas, para trocar por outro back-end no futuro) em src/data/index.ts
 
 ### Esquema do banco (migrações)
 

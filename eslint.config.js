@@ -60,9 +60,14 @@ export default defineConfig(
     },
   },
 
-  // Exceção: o adaptador Supabase é o ÚNICO lugar autorizado a importar o Supabase
+  // Exceção: o adaptador Supabase é o ÚNICO lugar do app autorizado a importar o Supabase.
+  // Também liberados: os testes desse adaptador e os testes de integração (falam com o banco real).
   {
-    files: ['src/data/supabase/**/*.{ts,tsx}'],
+    files: [
+      'src/data/supabase/**/*.{ts,tsx}',
+      'tests/unit/data/supabase/**/*.ts',
+      'tests/integration/**/*.ts',
+    ],
     rules: {
       'no-restricted-imports': 'off',
     },
