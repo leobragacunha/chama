@@ -36,6 +36,10 @@ export const SQL_ERROR_PREFIX = 'chama:';
 const UNIQUE_CONSTRAINTS: Readonly<Record<string, DomainErrorCode>> = {
   profiles_email_key: 'EMAIL_TAKEN',
   profiles_username_key: 'USERNAME_TAKEN',
+  // Índices únicos parciais "um pedido pendente por alvo" (0005_invites_deletions.sql). Barram dois
+  // organizadores pedindo a mesma exclusão ao mesmo tempo.
+  deletion_requests_one_pending_group_idx: 'DELETION_PENDING',
+  deletion_requests_one_pending_modality_idx: 'DELETION_PENDING',
 };
 
 // Códigos do Postgres (SQLSTATE) usados aqui.
@@ -108,7 +112,7 @@ function translatePostgresError(error: PostgrestLike): DomainError | null {
     case PG_UNIQUE_VIOLATION: {
       const constraint = /unique constraint "([^"]+)"/.exec(error.message)?.[1];
       const code = constraint ? UNIQUE_CONSTRAINTS[constraint] : undefined;
-      // Os dois códigos mapeados aqui não têm detalhes.
+      // Nenhum dos códigos mapeados aqui tem detalhes.
       return code ? domainErrorFromPayload({ code }, error) : null;
     }
     case PG_RAISE_EXCEPTION: {

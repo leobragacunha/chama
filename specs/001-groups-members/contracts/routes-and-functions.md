@@ -35,6 +35,7 @@ O parâmetro `:token` é preservado durante cadastro e login, para que a pessoa 
 
 | RPC | Regras garantidas |
 |---|---|
+| `username_available(username)` | sem login; responde só "livre ou não" (normaliza para minúsculas); chamada antes do cadastro porque o Auth esconde o motivo quando o nome de usuário já existe (T022) |
 | `create_group(name, description, modality_id)` | cria grupo, modalidade do grupo a partir do padrão, atributos e o criador como organizador, em uma transação |
 | `accept_invite_link(token)` | token ativo, grupo existe, bloqueio de removidos, sem duplicar vínculo, reativação com perfil preservado |
 | `find_account_for_invite(group_id, identifier)` | só organizadores; busca exata; devolve só nome e foto |

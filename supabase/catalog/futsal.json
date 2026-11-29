@@ -1,0 +1,24 @@
+{
+  "scale": { "min": 0, "max": 100 },
+  "defaultRatingPct": 60,
+  "attributes": [
+    { "key": "tecnica", "label": "Técnica", "weight": 1, "position": "linha", "sortOrder": 1 },
+    { "key": "passe", "label": "Passe", "weight": 1, "position": "linha", "sortOrder": 2 },
+    {
+      "key": "finalizacao",
+      "label": "Finalização",
+      "weight": 1,
+      "position": "linha",
+      "sortOrder": 3
+    },
+    { "key": "defesa", "label": "Defesa", "weight": 1, "position": "linha", "sortOrder": 4 },
+    { "key": "fisico", "label": "Físico", "weight": 1, "position": "linha", "sortOrder": 5 },
+    { "key": "garra", "label": "Garra", "weight": 1, "position": "linha", "sortOrder": 6 }
+  ],
+  "settings": {
+    "teamCount": 3,
+    "playersPerTeam": 4,
+    "slotsPerMatch": 12,
+    "maxGoalkeepers": 2
+  }
+}

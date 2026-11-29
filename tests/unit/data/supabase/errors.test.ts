@@ -26,12 +26,51 @@ describe('translateError: Postgres (PostgREST)', () => {
     expect(error.cause).toBe(raw); // o erro original fica guardado para depuração
   });
 
+  it('funciona com o formato REAL da API: objeto simples, não instância de PostgrestError', () => {
+    // Capturado do Supabase local na T017: a API devolve um objeto comum, sem classe.
+    const real = {
+      code: '23505',
+      message: 'duplicate key value violates unique constraint "profiles_email_key"',
+      details: 'Key (email)=(SONDA.t017@exemplo.com) already exists.',
+      hint: null,
+    };
+    const error = translateError(real);
+    expect(isDomainError(error, 'EMAIL_TAKEN')).toBe(true);
+    expect(error.cause).toBe(real);
+
+    const rls = {
+      code: '42501',
+      message: 'new row violates row-level security policy for table "profiles"',
+      details: null,
+      hint: null,
+    };
+    expect(isDomainError(translateError(rls), 'FORBIDDEN')).toBe(true);
+  });
+
   it('unicidade de nome de usuário → USERNAME_TAKEN', () => {
     const raw = pgError({
       code: '23505',
       message: 'duplicate key value violates unique constraint "profiles_username_key"',
     });
     expect(isDomainError(translateError(raw), 'USERNAME_TAKEN')).toBe(true);
+  });
+
+  it('2º pedido de exclusão pendente para o GRUPO → DELETION_PENDING', () => {
+    const raw = pgError({
+      code: '23505',
+      message:
+        'duplicate key value violates unique constraint "deletion_requests_one_pending_group_idx"',
+    });
+    expect(isDomainError(translateError(raw), 'DELETION_PENDING')).toBe(true);
+  });
+
+  it('2º pedido de exclusão pendente para a MODALIDADE → DELETION_PENDING', () => {
+    const raw = pgError({
+      code: '23505',
+      message:
+        'duplicate key value violates unique constraint "deletion_requests_one_pending_modality_idx"',
+    });
+    expect(isDomainError(translateError(raw), 'DELETION_PENDING')).toBe(true);
   });
 
   it('unicidade em outra restrição NÃO é traduzida (seria um bug, não uma falha prevista)', () => {
