@@ -13,6 +13,9 @@
 //   - Datas trafegam como texto ISO 8601 (ex.: "2026-11-28T13:13:07Z"), fácil de serializar em
 //     qualquer back-end.
 //   - Mudança neste arquivo = mudança de contrato: atualize contracts/data-layer.md junto.
+//   - As portas podem usar tipos do DOMÍNIO (src/domain); o domínio nunca importa daqui.
+
+import type { RatingScale } from '@/domain/modality/scale';
 
 // ---------------------------------------------------------------------------------------------
 // Tipos básicos
@@ -185,11 +188,11 @@ export interface DirectInvite {
 // Configuração da modalidade do grupo (US9) — tudo como dados (princípio II)
 // ---------------------------------------------------------------------------------------------
 
-/** Escala de notas, ex.: { min: 0, max: 100 }. */
-export interface RatingScale {
-  min: number;
-  max: number;
-}
+/**
+ * Escala de notas, ex.: { min: 0, max: 100 }. Definida no domínio (src/domain/modality/scale.ts),
+ * que é quem calcula com ela; reexportada aqui porque faz parte do contrato.
+ */
+export type { RatingScale };
 
 /** Atributo avaliado, ex.: { key: 'passe', label: 'Passe', weight: 1, position: 'linha' }. */
 export interface ModalityAttribute {

@@ -7,6 +7,7 @@
 // valores em .env.local). A configuração é validada antes de criar o cliente, para que um erro de
 // configuração apareça na hora, com uma mensagem que diz o que corrigir.
 import { createClient } from '@supabase/supabase-js';
+import type { Database } from './database.types';
 
 export interface SupabaseConfig {
   url: string;
@@ -59,7 +60,7 @@ export function readSupabaseConfig(env: EnvLike): SupabaseConfig {
 
 /** Cria um cliente novo. Não faz nenhuma chamada de rede ao ser criado. */
 export function createSupabaseClient(config: SupabaseConfig) {
-  return createClient(config.url, config.publishableKey, {
+  return createClient<Database>(config.url, config.publishableKey, {
     auth: {
       // Mantém a pessoa logada entre aberturas do app (sessão guardada no navegador).
       persistSession: true,
@@ -71,8 +72,10 @@ export function createSupabaseClient(config: SupabaseConfig) {
 }
 
 /**
- * Tipo do cliente, deduzido do próprio `createClient`. Quando as migrações existirem, os tipos
- * gerados do banco (`supabase gen types`) entram aqui e todas as consultas passam a ser tipadas.
+ * Tipo do cliente, deduzido do próprio `createClient`, já com os tipos do banco (`Database`).
+ * database.types.ts é GERADO a partir do banco local: rode `npm run db:types` após cada migração.
+ * Os tipos descrevem a FORMA das tabelas, não as permissões: `profiles.email` aparece no tipo, mas
+ * o usuário logado não pode lê-la (grant por coluna, T024). Nunca use `select('*')` em profiles.
  */
 export type ChamaSupabaseClient = ReturnType<typeof createSupabaseClient>;
 

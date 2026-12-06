@@ -1,0 +1,69 @@
+// Rotas do app (T037) — exatamente as de contracts/routes-and-functions.md.
+//
+// Por enquanto, cada rota mostra uma página provisória com o título; as páginas reais entram nas
+// tarefas de cada história (US1 a US11).
+//
+// Acesso:
+//   - públicas: abrem para qualquer pessoa;
+//   - logado: ficam dentro de <RequireSession>, que manda para /entrar guardando o destino.
+// "Membro ativo" e "organizador" NÃO são decididos aqui: dependem de dados do grupo e são
+// garantidos pelo banco (RLS); a página trata a recusa (NOT_A_MEMBER, FORBIDDEN).
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
+import { PlaceholderPage } from '@/app/components/PlaceholderPage';
+import { RequireSession } from '@/app/components/RequireSession';
+import { DEFAULT_AFTER_SIGN_IN } from '@/app/routes/redirect';
+import { common, pageTitles } from '@/app/strings/pt-BR';
+
+export const routes: RouteObject[] = [
+  // Início: quem está logado vai para os grupos; quem não está, RequireSession manda para /entrar.
+  { path: '/', element: <Navigate to={DEFAULT_AFTER_SIGN_IN} replace /> },
+
+  // Públicas (US1, US3)
+  { path: '/entrar', element: <PlaceholderPage title={pageTitles.signIn} /> },
+  { path: '/cadastro', element: <PlaceholderPage title={pageTitles.signUp} /> },
+  { path: '/recuperar-senha', element: <PlaceholderPage title={pageTitles.forgotPassword} /> },
+  // Aberta pelo link do e-mail de recuperação (o Supabase cria a sessão a partir do link).
+  { path: '/redefinir-senha', element: <PlaceholderPage title={pageTitles.resetPassword} /> },
+  // Pública para mostrar a prévia; entrar no grupo exige conta (a página pede login/cadastro).
+  { path: '/convite/:token', element: <PlaceholderPage title={pageTitles.invite} /> },
+
+  // Exigem login
+  {
+    element: <RequireSession />,
+    children: [
+      { path: '/grupos', element: <PlaceholderPage title={pageTitles.groups} /> },
+      { path: '/grupos/novo', element: <PlaceholderPage title={pageTitles.newGroup} /> },
+      { path: '/grupos/:groupId', element: <PlaceholderPage title={pageTitles.group} /> },
+      { path: '/grupos/:groupId/membros', element: <PlaceholderPage title={pageTitles.members} /> },
+      {
+        path: '/grupos/:groupId/membros/:membershipId',
+        element: <PlaceholderPage title={pageTitles.member} />,
+      },
+      {
+        path: '/grupos/:groupId/convites',
+        element: <PlaceholderPage title={pageTitles.invites} />,
+      },
+      {
+        path: '/grupos/:groupId/modalidade',
+        element: <PlaceholderPage title={pageTitles.modality} />,
+      },
+      {
+        path: '/grupos/:groupId/exclusoes',
+        element: <PlaceholderPage title={pageTitles.deletions} />,
+      },
+      { path: '/conta', element: <PlaceholderPage title={pageTitles.account} /> },
+    ],
+  },
+
+  // Qualquer outro endereço
+  {
+    path: '*',
+    element: (
+      <PlaceholderPage title={pageTitles.notFound} description={common.notFoundDescription} />
+    ),
+  },
+];
+
+export function createAppRouter() {
+  return createBrowserRouter(routes);
+}

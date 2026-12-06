@@ -79,7 +79,7 @@ finalização, defesa, físico e garra (peso 1), 3 times × 4 jogadores de linha
 | id | uuid PK | |
 | group_id | uuid FK groups ON DELETE CASCADE | |
 | modality_id | uuid FK modalities | |
-| scale_min | int | `scale_min < scale_max` |
+| scale_min | int | `scale_min >= 0` e `scale_min < scale_max` (logo `scale_max >= 1`: a conversão "fração do máximo", research R11, nunca divide por zero) |
 | scale_max | int | |
 | default_rating_pct | numeric(5,2) | 0–100; padrão 60 |
 | usual_location | text, nulo | |

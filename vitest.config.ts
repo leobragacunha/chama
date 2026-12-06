@@ -5,6 +5,7 @@
 //   integration → tests/integration/ "O banco e as permissões se comportam como o domínio espera?"
 //                                    (precisa do Supabase local rodando: `npx supabase start`)
 // Os testes E2E (Playwright, tests/e2e/) NÃO rodam aqui; têm configuração própria (T006).
+import { loadEnv } from 'vite';
 import { defineConfig, mergeConfig } from 'vitest/config';
 import viteConfig from './vite.config.ts';
 
@@ -37,6 +38,9 @@ export default mergeConfig(
             name: 'integration',
             include: ['tests/integration/**/*.test.ts'],
             environment: 'node',
+            // Carrega .env e .env.local (prefixo '' = TODAS as variáveis, inclusive a chave secreta
+            // SUPABASE_SECRET_KEY, sem VITE_). Só este projeto recebe a chave secreta; o app nunca.
+            env: loadEnv('test', process.cwd(), ''),
             // Todos os arquivos usam o MESMO banco local: rodar um por vez evita que um teste
             // apague ou altere os dados de outro no meio da execução.
             fileParallelism: false,

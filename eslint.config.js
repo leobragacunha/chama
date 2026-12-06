@@ -28,6 +28,8 @@ export default defineConfig(
       'test-results/',
       'playwright-report/',
       'blob-report/',
+      // Gerado por `npm run db:types` a partir do banco: não se edita à mão, então não se "corrige".
+      'src/data/supabase/database.types.ts',
     ],
   },
 
