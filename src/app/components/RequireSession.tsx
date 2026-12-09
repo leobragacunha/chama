@@ -8,6 +8,7 @@
 // Proteção de INTERFACE apenas: quem garante que dados de um grupo só chegam a membros é o RLS no
 // banco. Esta rota só evita mostrar uma tela que não faria sentido para quem não entrou.
 import { Navigate, Outlet, useLocation } from 'react-router';
+import { AppHeader } from '@/app/components/AppHeader';
 import { signInPathFor } from '@/app/routes/redirect';
 import { useSessionState } from '@/app/session/context';
 import { common } from '@/app/strings/pt-BR';
@@ -29,5 +30,11 @@ export function RequireSession() {
     return <Navigate to={signInPathFor(location)} replace />;
   }
 
-  return <Outlet />;
+  // Toda página logada ganha o cabeçalho (com o "Sair", T048).
+  return (
+    <>
+      <AppHeader />
+      <Outlet />
+    </>
+  );
 }

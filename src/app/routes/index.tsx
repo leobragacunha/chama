@@ -12,6 +12,10 @@ import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { PlaceholderPage } from '@/app/components/PlaceholderPage';
 import { RequireSession } from '@/app/components/RequireSession';
 import { DEFAULT_AFTER_SIGN_IN } from '@/app/routes/redirect';
+import { ForgotPasswordPage } from '@/app/routes/forgot-password';
+import { SignInPage } from '@/app/routes/login';
+import { ResetPasswordPage } from '@/app/routes/reset-password';
+import { SignUpPage } from '@/app/routes/signup';
 import { common, pageTitles } from '@/app/strings/pt-BR';
 
 export const routes: RouteObject[] = [
@@ -19,11 +23,11 @@ export const routes: RouteObject[] = [
   { path: '/', element: <Navigate to={DEFAULT_AFTER_SIGN_IN} replace /> },
 
   // Públicas (US1, US3)
-  { path: '/entrar', element: <PlaceholderPage title={pageTitles.signIn} /> },
-  { path: '/cadastro', element: <PlaceholderPage title={pageTitles.signUp} /> },
-  { path: '/recuperar-senha', element: <PlaceholderPage title={pageTitles.forgotPassword} /> },
+  { path: '/entrar', element: <SignInPage /> },
+  { path: '/cadastro', element: <SignUpPage /> },
+  { path: '/recuperar-senha', element: <ForgotPasswordPage /> },
   // Aberta pelo link do e-mail de recuperação (o Supabase cria a sessão a partir do link).
-  { path: '/redefinir-senha', element: <PlaceholderPage title={pageTitles.resetPassword} /> },
+  { path: '/redefinir-senha', element: <ResetPasswordPage /> },
   // Pública para mostrar a prévia; entrar no grupo exige conta (a página pede login/cadastro).
   { path: '/convite/:token', element: <PlaceholderPage title={pageTitles.invite} /> },
 

@@ -24,6 +24,15 @@ export function signInPathFor(location: LocationLike): string {
   return `${SIGN_IN_PATH}?${REDIRECT_PARAM}=${encodeURIComponent(destination)}`;
 }
 
+/**
+ * Link para outra tela de conta (ex.: de /entrar para /cadastro) que leva o destino adiante.
+ * `redirect` é o valor bruto de ?redirect= (ou null): passa por safeRedirectTarget antes de seguir.
+ */
+export function pathKeepingRedirect(path: string, redirect: string | null): string {
+  if (redirect === null) return path;
+  return `${path}?${REDIRECT_PARAM}=${encodeURIComponent(safeRedirectTarget(redirect))}`;
+}
+
 // Origem fictícia só para interpretar o destino como o navegador faria. Se, depois de interpretado,
 // o destino tiver outra origem, ele aponta para fora do app.
 const PROBE_ORIGIN = 'https://chama.invalid';

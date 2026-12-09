@@ -30,6 +30,10 @@ export default defineConfig({
     // Guarda um "filme" do teste (passos, rede, tela) só quando ele falha na nova tentativa.
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    // Para ASSISTIR a um teste em velocidade humana: espera N ms entre as ações. Ex. (PowerShell):
+    //   $env:PW_SLOWMO = '800'; npx playwright test --headed -g "nome do teste"
+    // Sem a variável, 0: os testes rodam na velocidade normal.
+    launchOptions: { slowMo: Number(process.env.PW_SLOWMO ?? 0) },
   },
 
   projects: [

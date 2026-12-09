@@ -20,9 +20,14 @@
 /*
  * Tema do Chama (shadcn/ui + Tailwind v4).
  * Cores da marca vêm de assets/colors.json:
- *   flame #FF4F1A (primária) · ink #15161C · cream #F5F1EA
- * Acessibilidade: texto sobre o laranja usa ink (contraste ~5,8:1). Cream sobre laranja
- * ficaria abaixo do mínimo recomendado (~2,7:1), por isso não é usado para texto.
+ *   flame #FF4F1A (símbolo/logo) · ink #15161C (fundo do tema escuro) · cream #F5F1EA
+ * Cores do app (decisão de 2026-12-09, docs/00-marca.md):
+ *   action #F54E1B: fundo dos botões, nos dois temas.
+ *   on-action #FFF8F0: texto dos botões (creme claro).
+ *   graphite #2B2D35: texto do tema claro (o ink era pesado demais).
+ * Acessibilidade: #FFF8F0 sobre #F54E1B tem contraste 3,3:1 — atende o critério de texto GRANDE
+ * (negrito a partir de ~19px), mas não o de texto normal (4,5:1). Prefira texto de botão em
+ * negrito e grande.
  */
 
 :root {
@@ -31,21 +36,26 @@
   --brand-flame: #ff4f1a;
   --brand-ink: #15161c;
   --brand-cream: #f5f1ea;
+  --brand-action: #f54e1b;
+  --brand-on-action: #fff8f0;
+  --brand-graphite: #2b2d35;
 
   --background: var(--brand-cream);
-  --foreground: var(--brand-ink);
+  --foreground: var(--brand-graphite);
   --card: #fbf9f5;
-  --card-foreground: var(--brand-ink);
+  --card-foreground: var(--brand-graphite);
   --popover: #fbf9f5;
-  --popover-foreground: var(--brand-ink);
-  --primary: var(--brand-flame);
-  --primary-foreground: var(--brand-ink);
+  --popover-foreground: var(--brand-graphite);
+  --primary: var(--brand-action);
+  --primary-foreground: var(--brand-on-action);
+  /* Texto em laranja (links, nome do app): o laranja dos botões não tem contraste sobre o creme. */
+  --primary-text: #c4380b;
   --secondary: #eae4da;
-  --secondary-foreground: var(--brand-ink);
+  --secondary-foreground: var(--brand-graphite);
   --muted: #eae4da;
   --muted-foreground: #5b5a61;
   --accent: #eae4da;
-  --accent-foreground: var(--brand-ink);
+  --accent-foreground: var(--brand-graphite);
   --destructive: #c62828;
   --destructive-foreground: #ffffff;
   --border: #ddd5c8;
@@ -60,8 +70,9 @@
   --card-foreground: var(--brand-cream);
   --popover: #1e1f27;
   --popover-foreground: var(--brand-cream);
-  --primary: var(--brand-flame);
-  --primary-foreground: var(--brand-ink);
+  --primary: var(--brand-action);
+  --primary-foreground: var(--brand-on-action);
+  --primary-text: #ff6a3d;
   --secondary: #2a2b34;
   --secondary-foreground: var(--brand-cream);
   --muted: #2a2b34;
@@ -79,6 +90,8 @@
   --color-flame: var(--brand-flame);
   --color-ink: var(--brand-ink);
   --color-cream: var(--brand-cream);
+  --color-action: var(--brand-action);
+  --color-graphite: var(--brand-graphite);
 
   /* Classe utilitária `font-heading` */
   --font-heading: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
@@ -91,6 +104,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

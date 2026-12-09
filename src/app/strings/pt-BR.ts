@@ -73,6 +73,83 @@ export const errorMessages: Record<DomainErrorCode, string> = {
   DELETION_PENDING: 'Já existe um pedido de exclusão aguardando a resposta dos organizadores.',
 };
 
+/**
+ * Mensagem de um problema de validação, por campo e motivo (os motivos vêm do domínio, ex.:
+ * src/domain/account/validation.ts, e do adaptador, ex.: senha fraca). Aparece junto do campo.
+ */
+export const fieldErrorMessages = {
+  name: {
+    required: 'Informe seu nome.',
+    too_long: 'Use no máximo 80 caracteres.',
+  },
+  email: {
+    required: 'Informe seu e-mail.',
+    invalid_format: 'Confira o e-mail. Exemplo: nome@exemplo.com',
+    invalid: 'Confira o e-mail. Exemplo: nome@exemplo.com',
+  },
+  identifier: {
+    required: 'Informe seu e-mail ou nome de usuário.',
+  },
+  password: {
+    required: 'Informe a senha.',
+    weak: 'Esta senha é fraca demais. Escolha uma mais longa.',
+  },
+  username: {
+    too_short: 'Use pelo menos 3 caracteres.',
+    too_long: 'Use no máximo 30 caracteres.',
+    invalid_format: 'Use só letras sem acento, números, "_" e ".".',
+  },
+} as const satisfies Record<string, Record<string, string>>;
+
+/** Para um motivo que ainda não tem mensagem própria. */
+export const FALLBACK_FIELD_ERROR = 'Confira este campo.';
+
+/** Tela de cadastro (T046). Os rótulos são o contrato com o E2E (tests/e2e/account-auth.spec.ts). */
+export const signUpTexts = {
+  name: 'Nome',
+  email: 'E-mail',
+  password: 'Senha',
+  username: 'Nome de usuário (opcional)',
+  usernameHint: 'Para entrar sem digitar o e-mail. Letras, números, "_" e ".".',
+  submit: 'Criar conta',
+  haveAccount: 'Já tem conta?',
+  signIn: 'Entrar',
+} as const;
+
+/** Tela de login (T047). Os rótulos são o contrato com o E2E (tests/e2e/account-auth.spec.ts). */
+export const signInTexts = {
+  identifier: 'E-mail ou nome de usuário',
+  password: 'Senha',
+  submit: 'Entrar',
+  forgotPassword: 'Esqueci a senha',
+  noAccount: 'Ainda não tem conta?',
+  signUp: 'Criar conta',
+} as const;
+
+/** Tela "Recuperar senha" (T048). Rótulos = contrato com o E2E. */
+export const forgotPasswordTexts = {
+  intro: 'Informe o e-mail da sua conta. Enviaremos um link para você criar uma nova senha.',
+  email: 'E-mail',
+  submit: 'Enviar link',
+  // "Sucesso aparente": a mesma resposta exista ou não a conta (não revela quem tem cadastro).
+  sent: 'Se houver uma conta com esse e-mail, enviamos um link para criar uma nova senha. Confira sua caixa de entrada.',
+  backToSignIn: 'Voltar para o login',
+} as const;
+
+/** Tela "Nova senha" (T048), aberta pelo link do e-mail. Rótulos = contrato com o E2E. */
+export const resetPasswordTexts = {
+  password: 'Nova senha',
+  submit: 'Salvar nova senha',
+  invalidLink:
+    'Este link não é mais válido. Ele pode ter expirado ou já ter sido usado. Peça um novo.',
+  requestNewLink: 'Pedir um novo link',
+} as const;
+
+/** Cabeçalho da área logada (T048). */
+export const headerTexts = {
+  signOut: 'Sair',
+} as const;
+
 /** Mensagem para qualquer erro que não seja um DomainError (falha de rede, bug, erro do banco). */
 export const UNEXPECTED_ERROR_MESSAGE = 'Algo deu errado. Tente de novo em instantes.';
 

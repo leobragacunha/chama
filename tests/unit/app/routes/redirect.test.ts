@@ -5,7 +5,31 @@
 // quem acabou de entrar para um site falso ("redirecionamento aberto", open redirect).
 // Por isso safeRedirectTarget só aceita caminhos INTERNOS; cada truque conhecido tem um caso.
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_AFTER_SIGN_IN, safeRedirectTarget, signInPathFor } from '@/app/routes/redirect';
+import {
+  DEFAULT_AFTER_SIGN_IN,
+  pathKeepingRedirect,
+  safeRedirectTarget,
+  signInPathFor,
+} from '@/app/routes/redirect';
+
+// T047 — links entre /entrar e /cadastro que mantêm o destino (ex.: quem veio de um convite).
+describe('pathKeepingRedirect — leva o destino adiante', () => {
+  it('sem destino, devolve só o caminho', () => {
+    expect(pathKeepingRedirect('/cadastro', null)).toBe('/cadastro');
+  });
+
+  it('com destino interno, acrescenta ?redirect= codificado', () => {
+    expect(pathKeepingRedirect('/cadastro', '/convite/abc')).toBe(
+      '/cadastro?redirect=%2Fconvite%2Fabc',
+    );
+  });
+
+  it('com destino perigoso, leva adiante a página padrão no lugar dele', () => {
+    expect(pathKeepingRedirect('/cadastro', 'https://golpe.example')).toBe(
+      `/cadastro?redirect=${encodeURIComponent(DEFAULT_AFTER_SIGN_IN)}`,
+    );
+  });
+});
 
 describe('signInPathFor — monta o link para /entrar guardando o destino', () => {
   it('guarda o caminho de onde a pessoa veio', () => {

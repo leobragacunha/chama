@@ -7,8 +7,9 @@
 // os produz é o adaptador, por isso os testes passam por ele, como o app vai passar.
 //
 // Contrato esperado da T044:
-//   createSupabaseAuth(client) → AuthPort   (recebe o cliente; o app passa getSupabaseClient(), os
-//                                            testes passam um cliente sem sessão guardada em disco)
+//   createSupabaseAuth(() => client) → AuthPort   (recebe uma FUNÇÃO que entrega o cliente: o app
+//                                                  passa getSupabaseClient; os testes, um cliente
+//                                                  sem sessão guardada em disco)
 //
 // Exceção: o "idêntico" do FR-004 é conferido DIRETO na função `login` (status e corpo da resposta
 // HTTP). Quem tenta descobrir contas chama a função sem passar pelo app; é ali que a resposta não
@@ -37,7 +38,8 @@ const WRONG_PASSWORD = 'senha-errada-456';
 
 /** Um adaptador novo, com um cliente novo (sem sessão de outro teste). */
 function newAuth() {
-  return createSupabaseAuth(anonClient());
+  const client = anonClient();
+  return createSupabaseAuth(() => client);
 }
 
 /** Lê o perfil criado para uma conta do Auth (cliente de serviço: só para conferir). */
@@ -59,9 +61,10 @@ async function profileOf(authUserId: string) {
  * resposta idêntica passaria sem a função existir (um falso verde).
  */
 async function rawLoginFailure(identifier: string, password: string) {
-  const { error } = await anonClient().functions.invoke('login', {
+  const result = await anonClient().functions.invoke('login', {
     body: { identifier, password },
   });
+  const error: unknown = result.error;
   if (!(error instanceof FunctionsHttpError)) {
     throw new Error(`Esperava uma resposta de erro HTTP da função login, veio: ${String(error)}`);
   }

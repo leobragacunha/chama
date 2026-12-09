@@ -115,6 +115,14 @@ export default defineConfig(
     languageOptions: { globals: { ...globals.node } },
   },
 
+  // Edge Functions: rodam no Deno (servidor do Supabase), fora do projeto TypeScript do app.
+  // Sem as regras que dependem do tsconfig do app; as regras básicas continuam valendo.
+  {
+    files: ['supabase/functions/**/*.ts'],
+    extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: { globals: { Deno: 'readonly' } },
+  },
+
   // Desliga regras de estilo que conflitam com o Prettier (precisa ser o último)
   prettier,
 );

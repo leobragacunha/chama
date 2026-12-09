@@ -1,0 +1,110 @@
+<!--
+  T045 — E-mail de recuperação de senha (pt-BR). Configurado em supabase/config.jsonc
+  (auth.email.template.recovery). Vale no ambiente LOCAL; em produção, o modelo só pode ser editado
+  no painel do Supabase DEPOIS de configurar o SMTP do Brevo (spike-notes, item c; T119).
+
+  Regras deste arquivo:
+  - UM único link (<a href>): o de redefinição, {{ .ConfirmationURL }}. O E2E da T041 abre o
+    PRIMEIRO link do e-mail; um segundo link (logo, rodapé, "fale conosco") quebraria o teste e
+    confundiria a pessoa.
+  - Estilos inline e layout em tabela: clientes de e-mail (Gmail, Outlook) ignoram <style> externo,
+    CSS moderno e flexbox.
+  - Sem imagens: muitos clientes bloqueiam imagens por padrão, e o e-mail precisa funcionar sem elas.
+  - Cores: as mesmas do app no tema claro (src/index.css). E-mail não carrega o CSS do app e o Gmail
+    descarta var(--...), por isso os valores estão copiados aqui. MUDOU A PALETA? Atualize também:
+      #f5f1ea  --background (cream)          fundo da página
+      #fbf9f5  --card                        cartão
+      #ddd5c8  --border                      borda do cartão
+      #2b2d35  --foreground (graphite)       texto principal
+      #5b5a61  --muted-foreground            texto de apoio
+      #f54e1b  --primary (action)            botão
+      #fff8f0  --primary-foreground          texto do botão: contraste 3,3:1, só vale como texto
+                                             GRANDE, por isso 19px em negrito (docs/00-marca.md)
+      #c4380b  primary-text, de docs/00-marca.md (o index.css não tem laranja para TEXTO; o flame
+               sobre fundo claro não teria contraste suficiente)
+      12px     --radius (0.75rem)            cantos do cartão
+  - O link expira em 1 hora (auth.email.otp_expiry = 3600 em supabase/config.jsonc).
+-->
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redefina sua senha do Chama</title>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #f5f1ea">
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      style="background-color: #f5f1ea"
+    >
+      <tr>
+        <td align="center" style="padding: 32px 16px">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            style="
+              max-width: 480px;
+              background-color: #fbf9f5;
+              border: 1px solid #ddd5c8;
+              border-radius: 12px;
+            "
+          >
+            <tr>
+              <td
+                style="
+                  padding: 32px 24px;
+                  font-family: Arial, Helvetica, sans-serif;
+                  color: #2b2d35;
+                  font-size: 16px;
+                  line-height: 1.5;
+                "
+              >
+                <p style="margin: 0 0 24px; font-size: 22px; font-weight: bold; color: #c4380b">
+                  Chama
+                </p>
+                <h1 style="margin: 0 0 16px; font-size: 20px; line-height: 1.3">
+                  Redefina sua senha
+                </h1>
+                <p style="margin: 0 0 24px">
+                  Recebemos um pedido para redefinir a senha da sua conta no Chama. Toque no botão
+                  abaixo para escolher uma senha nova.
+                </p>
+                <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 0 24px">
+                  <tr>
+                    <td style="border-radius: 8px; background-color: #f54e1b">
+                      <a
+                        href="{{ .ConfirmationURL }}"
+                        style="
+                          display: inline-block;
+                          padding: 14px 24px;
+                          font-family: Arial, Helvetica, sans-serif;
+                          font-size: 19px;
+                          font-weight: bold;
+                          color: #fff8f0;
+                          text-decoration: none;
+                        "
+                        >Criar nova senha</a
+                      >
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin: 0 0 16px; color: #5b5a61; font-size: 14px">
+                  O link vale por 1 hora e só pode ser usado uma vez.
+                </p>
+                <p style="margin: 0; color: #5b5a61; font-size: 14px">
+                  Não pediu para trocar a senha? Pode ignorar este e-mail: sua senha continua a
+                  mesma.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

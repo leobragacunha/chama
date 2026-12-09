@@ -40,9 +40,9 @@ describe('registro de adaptadores (getDataPorts)', () => {
 
 describe('portas ainda não implementadas (marcadores)', () => {
   it('chamar um método lança um erro que diz a porta, o método e a tarefa que vai implementá-lo', () => {
-    const { auth } = getDataPorts();
+    const { account } = getDataPorts();
 
-    expect(() => auth.signOut()).toThrow(/AuthPort\.signOut.*T044/);
+    expect(() => account.getMyProfile()).toThrow(/AccountPort\.getMyProfile.*T091/);
   });
 
   it('esse erro é de desenvolvimento, NÃO uma falha prevista (não vira mensagem para o usuário)', () => {

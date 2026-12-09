@@ -5,19 +5,18 @@
 //   RouterProvider       rotas de src/app/routes
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from 'react-router/dom';
+import { useSession } from '@/app/hooks/useSession';
 import { createAppRouter } from '@/app/routes';
-import { SessionContext, type SessionState } from '@/app/session/context';
+import { SessionContext } from '@/app/session/context';
+import { getDataPorts } from '@/data';
 
 const queryClient = new QueryClient();
 const router = createAppRouter();
 
-// PROVISÓRIO até a T044: ainda não existe login (a AuthPort é um marcador que lança erro), então o
-// app se considera "deslogado" e as rotas protegidas mandam para /entrar. O hook de sessão já existe
-// (src/app/hooks/useSession.ts, T038); a T044, ao implementar a AuthPort, troca esta constante por
-// `useSession(getDataPorts().auth)` dentro de App.
-const sessionState: SessionState = { status: 'signed_out' };
-
 export function App() {
+  // Único ponto que ouve a sessão (T038/T044); o resto do app a lê pelo SessionContext.
+  const sessionState = useSession(getDataPorts().auth);
+
   return (
     <QueryClientProvider client={queryClient}>
       <SessionContext value={sessionState}>
