@@ -18,6 +18,7 @@
     "test:unit": "vitest run --project unit --project property",
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
+    "supabase:up": "node scripts/supabase-up.mjs",
     "db:types": "supabase gen types typescript --local --schema public > src/data/supabase/database.types.ts && prettier --write src/data/supabase/database.types.ts"
   },
   "dependencies": {

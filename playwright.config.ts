@@ -6,7 +6,8 @@
 //   mobile-chrome → motor Chromium (Chrome do Android)
 //   mobile-safari → motor WebKit   (Safari do iPhone)
 //
-// Pré-requisitos: Supabase local rodando (`npx supabase start`) e navegadores instalados
+// Pré-requisitos: Supabase local rodando (`npm run supabase:up`, que também garante as Edge
+// Functions) e navegadores instalados
 // (`npx playwright install chromium webkit`, uma vez por máquina).
 import { defineConfig, devices } from '@playwright/test';
 
