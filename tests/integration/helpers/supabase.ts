@@ -179,6 +179,49 @@ export async function createTestUser(options: CreateTestUserOptions = {}): Promi
 }
 
 // ---------------------------------------------------------------------------------------------
+// Modalidades de teste (catálogo)
+// ---------------------------------------------------------------------------------------------
+
+/** Modalidades de teste são reconhecidas pela chave `it_<aleatório>` (a limpeza as apaga). */
+const TEST_MODALITY_KEY_PREFIX = 'it_';
+
+export interface TestModality {
+  id: string;
+  key: string;
+}
+
+/**
+ * Cria uma modalidade no catálogo (cliente de serviço), com a MESMA configuração padrão do futsal
+ * (assim a configuração é válida e o único diferencial é o que o teste escolher, como
+ * `isAvailable: false`).
+ */
+export async function createTestModality(options: { isAvailable: boolean }): Promise<TestModality> {
+  const admin = serviceClient();
+  const { data: futsal, error: futsalError } = await admin
+    .from('modalities')
+    .select('default_config')
+    .eq('key', 'futsal')
+    .single();
+  if (futsalError) {
+    throw new Error(`createTestModality: futsal não está no catálogo: ${futsalError.message}`);
+  }
+
+  const key = `${TEST_MODALITY_KEY_PREFIX}${crypto.randomUUID().replaceAll('-', '').slice(0, 10)}`;
+  const { data, error } = await admin
+    .from('modalities')
+    .insert({
+      key,
+      name: `Modalidade de teste ${key}`,
+      default_config: futsal.default_config,
+      is_available: options.isAvailable,
+    })
+    .select('id, key')
+    .single();
+  if (error) throw new Error(`createTestModality: falha ao criar: ${error.message}`);
+  return data;
+}
+
+// ---------------------------------------------------------------------------------------------
 // Limpeza
 // ---------------------------------------------------------------------------------------------
 
@@ -190,8 +233,9 @@ function isTestEmail(email: string | null | undefined): boolean {
  * Apaga TUDO que as contas de teste deixaram. A ordem importa, porque o banco não deixa apagar um
  * perfil que ainda é referenciado (chaves estrangeiras sem cascata):
  *   1. grupos criados por contas de teste (a cascata leva membros, notas, convites e pedidos);
- *   2. perfis das contas de teste;
- *   3. contas do Auth.
+ *   2. modalidades de teste do catálogo (só depois dos grupos, que podem usá-las);
+ *   3. perfis das contas de teste;
+ *   4. contas do Auth.
  * Se um teste deixar uma conta de teste dentro de um grupo que NÃO é de teste, o passo 2 falha com
  * erro explícito, em vez de deixar sujeira escondida.
  */
@@ -217,7 +261,18 @@ export async function cleanupTestData(): Promise<void> {
     if (groups.error) {
       throw new Error(`cleanupTestData: falha ao apagar grupos: ${groups.error.message}`);
     }
+  }
 
+  const modalities = await admin
+    .from('modalities')
+    .delete()
+    // No LIKE, "_" é curinga de UM caractere: escapado, casa só com o "_" literal de "it_".
+    .like('key', `${TEST_MODALITY_KEY_PREFIX.replaceAll('_', '\\_')}%`);
+  if (modalities.error) {
+    throw new Error(`cleanupTestData: falha ao apagar modalidades: ${modalities.error.message}`);
+  }
+
+  if (profileIds.length > 0) {
     const removed = await admin.from('profiles').delete().in('id', profileIds);
     if (removed.error) {
       throw new Error(

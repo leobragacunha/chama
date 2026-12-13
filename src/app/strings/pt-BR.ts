@@ -8,6 +8,7 @@
 //     internos (nomes de tabelas, consultas) e não ajuda quem está usando o app.
 //   - Tom: direto e amigável, tratando a pessoa por "você" (docs/00-marca.md).
 import { isDomainError, type DomainErrorCode } from '@/domain/errors';
+import type { Role } from '@/data/ports';
 
 /** Nome do produto na interface (docs/00-marca.md). */
 export const APP_NAME = 'Chama';
@@ -101,6 +102,28 @@ export const fieldErrorMessages = {
   },
 } as const satisfies Record<string, Record<string, string>>;
 
+/** Tabela de mensagens por campo e motivo: cada formulário pode ter a sua (T055). */
+export type FieldErrorMessages = Partial<Record<string, Partial<Record<string, string>>>>;
+
+/**
+ * Mensagens do formulário de grupo (T055): o "nome" aqui é o do GRUPO, com regras próprias
+ * (src/domain/group/validation.ts), diferentes das do nome da pessoa na tabela acima.
+ */
+export const groupFieldErrorMessages = {
+  name: {
+    required: 'Informe o nome do grupo.',
+    too_long: 'Use no máximo 60 caracteres.',
+  },
+  description: {
+    too_long: 'Use no máximo 280 caracteres.',
+  },
+  modalityId: {
+    required: 'Escolha a modalidade.',
+    // Indisponível ou inexistente (create_group, T052).
+    unavailable: 'Esta modalidade não está disponível. Escolha outra.',
+  },
+} as const satisfies Record<string, Record<string, string>>;
+
 /** Para um motivo que ainda não tem mensagem própria. */
 export const FALLBACK_FIELD_ERROR = 'Confira este campo.';
 
@@ -143,6 +166,45 @@ export const resetPasswordTexts = {
   invalidLink:
     'Este link não é mais válido. Ele pode ter expirado ou já ter sido usado. Peça um novo.',
   requestNewLink: 'Pedir um novo link',
+} as const;
+
+/** Nome de cada papel no grupo, como aparece na interface. */
+export const roleLabels = {
+  organizer: 'Organizador',
+  player: 'Jogador',
+} as const satisfies Record<Role, string>;
+
+/** Tela "Meus grupos" (T123). Rótulos = contrato com o E2E (tests/e2e/create-group.spec.ts, T122). */
+export const myGroupsTexts = {
+  newGroup: 'Novo grupo',
+  empty: 'Você ainda não participa de nenhum grupo. Crie o primeiro e convide a turma!',
+} as const;
+
+/** Página inicial do grupo (T056). Rótulos = contrato com o E2E (tests/e2e/create-group.spec.ts, T122). */
+export const groupHomeTexts = {
+  myRole: 'Seu papel',
+  modality: 'Modalidade',
+  sections: 'Seções do grupo',
+  members: 'Membros',
+  modalityConfig: 'Modalidade e avaliações',
+  invites: 'Convites',
+  deletions: 'Pedidos de exclusão',
+  backToMyGroups: 'Voltar para Meus grupos',
+} as const;
+
+/** Tela "Novo grupo" (T055). Rótulos = contrato com o E2E (tests/e2e/create-group.spec.ts, T122). */
+export const newGroupTexts = {
+  name: 'Nome do grupo',
+  nameHint: 'Até 60 caracteres. Ex.: Futsal de quinta',
+  description: 'Descrição (opcional)',
+  descriptionHint: 'Até 280 caracteres. Ex.: onde e quando vocês jogam.',
+  modality: 'Modalidade',
+  modalitiesLoading: 'Carregando modalidades…',
+  modalityPlaceholder: 'Escolha a modalidade',
+  modalitySearch: 'Buscar modalidade…',
+  modalityNotFound: 'Nenhuma modalidade encontrada.',
+  submit: 'Criar grupo',
+  cancel: 'Cancelar',
 } as const;
 
 /** Cabeçalho da área logada (T048). */

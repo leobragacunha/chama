@@ -13,6 +13,9 @@ import { PlaceholderPage } from '@/app/components/PlaceholderPage';
 import { RequireSession } from '@/app/components/RequireSession';
 import { DEFAULT_AFTER_SIGN_IN } from '@/app/routes/redirect';
 import { ForgotPasswordPage } from '@/app/routes/forgot-password';
+import { GroupHomePage } from '@/app/routes/group-home';
+import { NewGroupPage } from '@/app/routes/group-new';
+import { MyGroupsPage } from '@/app/routes/groups';
 import { SignInPage } from '@/app/routes/login';
 import { ResetPasswordPage } from '@/app/routes/reset-password';
 import { SignUpPage } from '@/app/routes/signup';
@@ -35,9 +38,9 @@ export const routes: RouteObject[] = [
   {
     element: <RequireSession />,
     children: [
-      { path: '/grupos', element: <PlaceholderPage title={pageTitles.groups} /> },
-      { path: '/grupos/novo', element: <PlaceholderPage title={pageTitles.newGroup} /> },
-      { path: '/grupos/:groupId', element: <PlaceholderPage title={pageTitles.group} /> },
+      { path: '/grupos', element: <MyGroupsPage /> },
+      { path: '/grupos/novo', element: <NewGroupPage /> },
+      { path: '/grupos/:groupId', element: <GroupHomePage /> },
       { path: '/grupos/:groupId/membros', element: <PlaceholderPage title={pageTitles.members} /> },
       {
         path: '/grupos/:groupId/membros/:membershipId',

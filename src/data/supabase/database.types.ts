@@ -616,10 +616,15 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      create_group: {
+        Args: { p_description?: string; p_modality_id: string; p_name: string };
+        Returns: string;
+      };
       default_rating: {
         Args: { pct: number; scale_max: number; scale_min: number };
         Returns: number;
       };
+      my_profile_id: { Args: Record<PropertyKey, never>; Returns: string };
       username_available: { Args: { p_username: string }; Returns: boolean };
     };
     Enums: {
@@ -630,7 +635,7 @@ export type Database = {
       invite_status: 'pending' | 'accepted' | 'declined' | 'canceled';
       member_role: 'organizer' | 'player';
       member_status: 'active' | 'inactive';
-      rating_change_reason: 'manual' | 'attribute_added' | 'scale_changed';
+      rating_change_reason: 'manual' | 'attribute_added' | 'scale_changed' | 'member_joined';
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -749,7 +754,7 @@ export const Constants = {
       invite_status: ['pending', 'accepted', 'declined', 'canceled'],
       member_role: ['organizer', 'player'],
       member_status: ['active', 'inactive'],
-      rating_change_reason: ['manual', 'attribute_added', 'scale_changed'],
+      rating_change_reason: ['manual', 'attribute_added', 'scale_changed', 'member_joined'],
     },
   },
 } as const;

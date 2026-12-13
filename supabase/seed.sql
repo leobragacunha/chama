@@ -81,8 +81,9 @@ begin
   select v_gm, a ->> 'key', a ->> 'label', (a ->> 'weight')::numeric, a ->> 'position', (a ->> 'sortOrder')::int
   from jsonb_array_elements(v_mod.default_config -> 'attributes') a;
 
-  -- Notas padrão: motivo "attribute_added" (sistema) para a auditoria da T026
-  perform set_config('chama.rating_change_reason', 'attribute_added', true);
+  -- Notas padrão de quem entra no grupo: motivo "member_joined" (sistema) para a auditoria da T026
+  -- (migração 0014)
+  perform set_config('chama.rating_change_reason', 'member_joined', true);
 
   for v_who in
     select * from (values (v_ana, 'organizer'::public.member_role), (v_bia, 'player'::public.member_role)) as t(profile_id, role)

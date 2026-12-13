@@ -15,7 +15,7 @@ import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { AuthLayout } from '@/app/components/AuthLayout';
-import { TextField } from '@/app/components/TextField';
+import { TextField } from '@/app/components/FormFields';
 import { formFeedback } from '@/app/forms/form-feedback';
 import { domainResolver, showFeedback } from '@/app/forms/react-hook-form';
 import { useCompletePasswordReset } from '@/app/hooks/useAuthActions';

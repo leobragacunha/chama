@@ -9,8 +9,20 @@ import { useSession } from '@/app/hooks/useSession';
 import { createAppRouter } from '@/app/routes';
 import { SessionContext } from '@/app/session/context';
 import { getDataPorts } from '@/data';
+import { isDomainError } from '@/domain/errors';
 
-const queryClient = new QueryClient();
+/** Quantas vezes uma busca que falhou por motivo passageiro (rede, servidor) é repetida. */
+const MAX_QUERY_RETRIES = 3;
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // Recusa prevista (DomainError: ex.: NOT_A_MEMBER) é uma regra, não uma falha passageira:
+      // repetir não muda a resposta e só atrasaria a mensagem. Só o resto é repetido.
+      retry: (failureCount, error) => !isDomainError(error) && failureCount < MAX_QUERY_RETRIES,
+    },
+  },
+});
 const router = createAppRouter();
 
 export function App() {

@@ -12,6 +12,7 @@ import type {
   UseFormSetError,
 } from 'react-hook-form';
 import type { ValidationIssue } from '@/domain/errors';
+import type { FieldErrorMessages } from '@/app/strings/pt-BR';
 import { issuesToFieldErrors, type FormFeedback } from './form-feedback';
 
 /**
@@ -25,12 +26,14 @@ type DomainValidation = { success: true } | { success: false; issues: Validation
 export function domainResolver<T extends FieldValues>(
   validate: (values: T) => DomainValidation,
   fields: readonly FieldName<T>[],
+  /** Tabela de mensagens do formulário (padrão: a das telas de conta). Ver form-feedback.ts. */
+  fieldMessages?: FieldErrorMessages,
 ): Resolver<T> {
   return (values) => {
     const validation = validate(values);
     if (validation.success) return { values, errors: {} };
 
-    const messages = issuesToFieldErrors(validation.issues, fields);
+    const messages = issuesToFieldErrors(validation.issues, fields, fieldMessages);
     const errors: Partial<Record<string, FieldError>> = {};
     for (const field of fields) {
       const message = messages[field];

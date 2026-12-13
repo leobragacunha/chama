@@ -28,10 +28,10 @@ import {
 import {
   cleanupTestData,
   createTestUser,
-  readIntegrationEnv,
   uniqueTestIdentity,
   type TestUser,
 } from '../integration/helpers/supabase';
+import { openSignedIn } from './helpers/session';
 
 // Os utilitários de conta (tests/integration/helpers) leem as variáveis de .env.local, inclusive a
 // chave secreta, que só existe neste processo do Node: ela nunca chega ao navegador nem ao app.
@@ -212,30 +212,6 @@ async function signInThroughForm(page: Page, identifier: string, password: strin
   await page.getByLabel('E-mail ou nome de usuário').fill(identifier);
   await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar' }).click();
-}
-
-/**
- * Abre o app já logado como `user`, sem passar pelo formulário de login (que tem testes próprios).
- * Copia a sessão que a preparação obteve para o armazenamento do navegador, onde o cliente do
- * Supabase a procura (chave padrão `sb-<primeira parte do endereço>-auth-token`).
- * Se o adaptador da T044 mudar onde guarda a sessão, este utilitário muda junto.
- */
-async function openSignedIn(page: Page, user: TestUser) {
-  const { data } = await user.client.auth.getSession();
-  if (!data.session) throw new Error('openSignedIn: a conta de teste não tem sessão');
-  const storageKey = `sb-${new URL(readIntegrationEnv().url).hostname.split('.')[0]}-auth-token`;
-
-  await page.goto('/entrar');
-  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [
-    storageKey,
-    JSON.stringify(data.session),
-  ] as const);
-  await page.goto('/grupos');
-
-  // Confere a PREPARAÇÃO: se falhar aqui, o problema é abrir a sessão, não o cenário do teste.
-  await expect(page.getByRole('heading', { level: 1 }), 'preparação: sessão aberta').toHaveText(
-    pageTitles.groups,
-  );
 }
 
 interface MailpitSearch {

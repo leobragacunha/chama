@@ -5,6 +5,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import {
   anonClient,
   cleanupTestData,
+  createTestModality,
   createTestUser,
   readIntegrationEnv,
   serviceClient,
@@ -66,6 +67,19 @@ describe('createTestUser', () => {
   });
 });
 
+describe('createTestModality', () => {
+  it('cria a modalidade com a disponibilidade pedida', async () => {
+    const modality = await createTestModality({ isAvailable: false });
+
+    const { data } = await serviceClient()
+      .from('modalities')
+      .select('is_available')
+      .eq('id', modality.id)
+      .single();
+    expect(data?.is_available).toBe(false);
+  });
+});
+
 describe('anonClient', () => {
   it('não tem sessão (é um visitante)', async () => {
     const { data } = await anonClient().auth.getSession();
@@ -110,6 +124,28 @@ describe('cleanupTestData', () => {
       .select('id', { count: 'exact', head: true })
       .eq('id', group!.id);
     expect(count).toBe(0);
+  });
+
+  it('apaga as modalidades de teste do catálogo', async () => {
+    const modality = await createTestModality({ isAvailable: false });
+
+    await cleanupTestData();
+
+    const { count } = await serviceClient()
+      .from('modalities')
+      .select('id', { count: 'exact', head: true })
+      .eq('id', modality.id);
+    expect(count).toBe(0);
+  });
+
+  it('não apaga modalidades que não são de teste (o futsal do catálogo continua lá)', async () => {
+    await cleanupTestData();
+
+    const { count } = await serviceClient()
+      .from('modalities')
+      .select('id', { count: 'exact', head: true })
+      .eq('key', 'futsal');
+    expect(count).toBe(1);
   });
 
   it('não apaga contas que não são de teste', async () => {

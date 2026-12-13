@@ -10,10 +10,12 @@ import {
   errorMessages,
   fieldErrorMessages,
   FALLBACK_FIELD_ERROR,
+  groupFieldErrorMessages,
   UNEXPECTED_ERROR_MESSAGE,
 } from '@/app/strings/pt-BR';
 
 const SIGN_UP_FIELDS = ['name', 'email', 'password', 'username'] as const;
+const GROUP_FIELDS = ['name', 'description', 'modalityId'] as const;
 
 describe('formFeedback — erros com campo próprio', () => {
   it('EMAIL_TAKEN aparece no campo de e-mail', () => {
@@ -79,9 +81,30 @@ describe('formFeedback — erros sem campo', () => {
   });
 });
 
+// T055: o mesmo nome de campo pode ter regras diferentes em cada formulário (o "nome" da pessoa vai
+// até 80 caracteres; o do grupo, até 60). Cada formulário pode informar a PRÓPRIA tabela de mensagens.
+describe('formFeedback — tabela de mensagens do formulário', () => {
+  it('com a tabela do formulário, o problema usa a mensagem dela', () => {
+    const error = new DomainError('VALIDATION_FAILED', {
+      details: { issues: [{ field: 'name', reason: 'too_long' }] },
+    });
+
+    expect(formFeedback(error, GROUP_FIELDS, groupFieldErrorMessages)).toEqual({
+      fieldErrors: { name: groupFieldErrorMessages.name.too_long },
+      formError: null,
+    });
+  });
+});
+
 describe('fieldErrorMessage', () => {
   it('usa a mensagem do campo para o motivo', () => {
     expect(fieldErrorMessage('username', 'too_short')).toBe(fieldErrorMessages.username.too_short);
+  });
+
+  it('com a tabela do formulário, usa a mensagem dela e não a da tabela padrão', () => {
+    expect(fieldErrorMessage('name', 'too_long', groupFieldErrorMessages)).toBe(
+      groupFieldErrorMessages.name.too_long,
+    );
   });
 
   it('motivo sem mensagem própria usa a mensagem genérica de campo', () => {

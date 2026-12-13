@@ -161,7 +161,7 @@ finalização, defesa, físico e garra (peso 1), 3 times × 4 jogadores de linha
 | attribute_key | text | |
 | old_value / new_value | int, nulo | |
 | changed_by | uuid, nulo | nulo = sistema |
-| reason | enum `manual` \| `attribute_added` \| `scale_changed` | |
+| reason | enum `manual` \| `attribute_added` \| `scale_changed` \| `member_joined` | `member_joined`: notas padrão de quem entra no grupo (criador ou convite) — migração 0014 |
 | changed_at | timestamptz | |
 
 - Gravada por gatilho; somente leitura para membros do grupo.
