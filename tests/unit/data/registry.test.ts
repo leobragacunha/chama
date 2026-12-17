@@ -46,13 +46,11 @@ describe('portas ainda não implementadas (marcadores)', () => {
   });
 
   it('esse erro é de desenvolvimento, NÃO uma falha prevista (não vira mensagem para o usuário)', () => {
-    const { groups } = getDataPorts();
-    try {
-      void groups.listMyGroups();
-      expect.unreachable();
-    } catch (error) {
-      expect(isDomainError(error)).toBe(false);
-    }
+    const { account } = getDataPorts();
+
+    expect(() => account.getMyProfile()).toThrow(
+      expect.toSatisfy((error: unknown) => !isDomainError(error)),
+    );
   });
 
   it('o marcador não se passa por Promise (await na porta não fica pendurado)', async () => {
