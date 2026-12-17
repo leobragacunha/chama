@@ -19,7 +19,7 @@ em [research.md](research.md).
 
 ## Technical Context
 
-**Language/Version**: TypeScript 5.x (modo estrito) no front-end, no domínio e nas Edge Functions
+**Language/Version**: TypeScript 6.0 (modo estrito; fixado em `~6.0` porque o typescript-eslint ainda não suporta a 7.0 — ver research R1) no front-end, no domínio e nas Edge Functions
 (Deno); SQL (PostgreSQL 15+) nas migrações, RLS e RPCs. Node.js LTS 22+ para ferramentas.
 
 **Primary Dependencies**: React 19, Vite, React Router, TanStack Query, React Hook Form, Zod,

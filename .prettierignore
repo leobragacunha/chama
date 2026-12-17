@@ -1,0 +1,25 @@
+# Gerados / dependências
+node_modules/
+dist/
+build/
+coverage/
+package-lock.json
+supabase/.temp/
+# Modelo gerado pelo Supabase CLI: mantido no formato original para facilitar comparar com versões novas.
+supabase/config.jsonc
+test-results/
+playwright-report/
+blob-report/
+
+# Documentos governados: alterados só com confirmação do desenvolvedor (CLAUDE.md).
+# O Prettier não deve reformatá-los em massa.
+docs/
+speckit-inputs/
+specs/
+.specify/
+.claude/
+CLAUDE.md
+README.md
+
+# Marca
+assets/

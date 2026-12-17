@@ -28,3 +28,12 @@ Após o MVP, serão criadas novas implementações.
 - Nome do produto na interface: **Chama** (ver `docs/00-marca.md`). Nome técnico do projeto/pacote: `chama`.
 - Ao encontrar ambiguidade, consulte `docs/05-questoes-em-aberto.md`; se não estiver resolvida lá, pergunte em vez de supor.
 
+## Testes e aprendizado
+- O desenvolvedor usa o MVP para **aprender testes automatizados e back-end**. Conhece bem React, Vite e Supabase, mas está começando em testes; no futuro, o back-end pode migrar para Django, FastAPI ou Node.js.
+- **Sempre opine sobre os testes** ao planejar ou implementar: o que testar, com qual tipo de teste e por quê. Explique os conceitos em português simples, conforme aparecem, mostrando o raciocínio e não só o código. O mesmo vale para as decisões de arquitetura de back-end.
+- **UM** teste sempre testa **UM** cenário ou condição específica. Vale para todo tipo de teste: unidade, integração, E2E e scripts de verificação descartáveis.
+  - Cada caso tem **um único motivo possível para falhar**: o que ele declara testar. Nada de problemas acidentais junto (ex.: testar uma nota inválida num grupo que nem existe).
+  - Os dados de que um caso precisa vêm da **preparação**, nunca de outro caso ter rodado antes. Os casos não dependem uns dos outros.
+  - Em testes de recusa, confira **o motivo** (ex.: o nome da restrição que recusou), e não só que houve recusa.
+  - Ao revisar um teste, pergunte: "isto pode falhar por mais de um motivo?" e "isto depende de outro caso?". Se sim, separe os casos e mova o necessário para a preparação.
+

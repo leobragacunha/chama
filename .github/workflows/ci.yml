@@ -1,0 +1,50 @@
+# CI (T115): a cada push, o GitHub confere o projeto numa máquina Linux limpa.
+#
+# Roda o que NÃO precisa do Supabase ligado. Os testes de integração e E2E continuam locais
+# (`npm run test:integration` e `npm run test:e2e`).
+name: CI
+
+on: push
+
+# O trabalho só lê o código: não precisa de permissão para alterar nada no repositório.
+permissions:
+  contents: read
+
+# Um push novo no mesmo branch cancela a execução anterior, que já ficou velha.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, testes e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      # `npm ci` instala exatamente as versões do package-lock.json.
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Formatação
+        run: npm run format:check
+
+      - name: Testes de unidade e propriedade
+        run: npm run test:unit
+
+      # Inclui a checagem de tipos (tsc). Não usa nenhum segredo: a configuração do Supabase só é
+      # lida quando o app abre no navegador.
+      - name: Build
+        run: npm run build
+
+      - name: Conferir que a chave secreta não está no build
+        run: npm run check:dist

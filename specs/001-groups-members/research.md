@@ -18,6 +18,10 @@ Cada decisão segue o formato **Decisão / Motivo / Alternativas consideradas**.
   componente de onde os dados vêm (ajuda a camada de dados substituível, R4).
 - **Alternativas**: React Native/Expo (exige loja ou Expo Go, mais atrito no convite); Next.js (SSR
   desnecessário num app atrás de login, e acopla à hospedagem).
+- **Versão do TypeScript (decidido na T004, 2026-11-26)**: fixada em `~6.0`. A 7.0 (reescrita nativa)
+  foi instalada na T002, mas o typescript-eslint 8.x aceita apenas `<6.1`. Alternativas descartadas:
+  forçar a instalação (`--legacy-peer-deps`, risco de lint quebrado) e trocar o ESLint por Oxlint
+  (perde regras com informação de tipos). Rever quando o typescript-eslint suportar a 7.0.
 
 ## R2. Interface (UI)
 
