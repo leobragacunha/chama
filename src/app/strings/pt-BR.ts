@@ -207,6 +207,44 @@ export const newGroupTexts = {
   cancel: 'Cancelar',
 } as const;
 
+/**
+ * Página do convite, /convite/:token (T063). Rótulos = contrato com o E2E
+ * (tests/e2e/invite-link.spec.ts, T059). Link inválido e removido usam errorMessages.
+ */
+export const inviteTexts = {
+  invitedTo: 'Você foi convidado para o grupo',
+  needAccount: 'Para entrar no grupo, crie sua conta ou entre com a que você já tem.',
+  signUp: 'Criar conta',
+  signIn: 'Já tenho conta',
+  joiningAs: (email: string) => `Você vai entrar como ${email}.`,
+  confirm: 'Entrar no grupo',
+  rejoin: 'Voltar ao grupo',
+  decline: 'Agora não',
+  switchAccount: 'Trocar de conta',
+} as const;
+
+/** Página de links de convite do grupo (T065). Rótulos = contrato com o E2E (T059). */
+export const inviteLinksTexts = {
+  intro:
+    'Compartilhe um link no grupo de mensagens da turma. Quem abrir entra como jogador. Os links ' +
+    'não expiram; revogue quando quiser que um link pare de funcionar.',
+  generate: 'Gerar link',
+  activeTitle: 'Links ativos',
+  empty: 'Nenhum link ativo. Gere um para convidar a turma.',
+  createdAt: (date: string) => `Criado em ${date}`,
+  copy: 'Copiar link',
+  copied: 'Link copiado!',
+  share: 'Compartilhar',
+  shareText: (groupName: string) => `Entre no grupo ${groupName} no Chama:`,
+  revoke: 'Revogar',
+  confirmRevoke: 'Confirmar revogação',
+  revokeWarning: 'Quem ainda não entrou por este link não vai conseguir usá-lo.',
+  cancel: 'Cancelar',
+  revokedTitle: 'Links revogados',
+  revokedAt: (date: string) => `Revogado em ${date}`,
+  backToGroup: 'Voltar para o grupo',
+} as const;
+
 /** Cabeçalho da área logada (T048). */
 export const headerTexts = {
   signOut: 'Sair',

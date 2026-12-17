@@ -14,8 +14,10 @@ import { RequireSession } from '@/app/components/RequireSession';
 import { DEFAULT_AFTER_SIGN_IN } from '@/app/routes/redirect';
 import { ForgotPasswordPage } from '@/app/routes/forgot-password';
 import { GroupHomePage } from '@/app/routes/group-home';
+import { GroupInvitesPage } from '@/app/routes/group-invites';
 import { NewGroupPage } from '@/app/routes/group-new';
 import { MyGroupsPage } from '@/app/routes/groups';
+import { InvitePage } from '@/app/routes/invite';
 import { SignInPage } from '@/app/routes/login';
 import { ResetPasswordPage } from '@/app/routes/reset-password';
 import { SignUpPage } from '@/app/routes/signup';
@@ -32,7 +34,7 @@ export const routes: RouteObject[] = [
   // Aberta pelo link do e-mail de recuperação (o Supabase cria a sessão a partir do link).
   { path: '/redefinir-senha', element: <ResetPasswordPage /> },
   // Pública para mostrar a prévia; entrar no grupo exige conta (a página pede login/cadastro).
-  { path: '/convite/:token', element: <PlaceholderPage title={pageTitles.invite} /> },
+  { path: '/convite/:token', element: <InvitePage /> },
 
   // Exigem login
   {
@@ -46,10 +48,7 @@ export const routes: RouteObject[] = [
         path: '/grupos/:groupId/membros/:membershipId',
         element: <PlaceholderPage title={pageTitles.member} />,
       },
-      {
-        path: '/grupos/:groupId/convites',
-        element: <PlaceholderPage title={pageTitles.invites} />,
-      },
+      { path: '/grupos/:groupId/convites', element: <GroupInvitesPage /> },
       {
         path: '/grupos/:groupId/modalidade',
         element: <PlaceholderPage title={pageTitles.modality} />,

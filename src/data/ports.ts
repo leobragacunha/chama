@@ -15,6 +15,7 @@
 //   - Mudança neste arquivo = mudança de contrato: atualize contracts/data-layer.md junto.
 //   - As portas podem usar tipos do DOMÍNIO (src/domain); o domínio nunca importa daqui.
 
+import type { Role } from '@/domain/membership/transitions';
 import type { RatingScale } from '@/domain/modality/scale';
 
 // ---------------------------------------------------------------------------------------------
@@ -22,7 +23,9 @@ import type { RatingScale } from '@/domain/modality/scale';
 // ---------------------------------------------------------------------------------------------
 
 export type Id = string;
-export type Role = 'organizer' | 'player';
+
+/** Papel do membro no grupo. Definido no domínio; reexportado porque faz parte do contrato. */
+export type { Role };
 
 /** Data e hora em texto ISO 8601. */
 export type IsoDateTime = string;

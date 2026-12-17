@@ -616,15 +616,35 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      accept_invite_link: { Args: { p_token: string }; Returns: Json };
       create_group: {
         Args: { p_description?: string; p_modality_id: string; p_name: string };
         Returns: string;
+      };
+      create_invite_link: {
+        Args: { p_group_id: string };
+        Returns: {
+          created_at: string;
+          created_by: string;
+          group_id: string;
+          id: string;
+          revoked_at: string | null;
+          token: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'invite_links';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
       };
       default_rating: {
         Args: { pct: number; scale_max: number; scale_min: number };
         Returns: number;
       };
       my_profile_id: { Args: Record<PropertyKey, never>; Returns: string };
+      preview_invite: { Args: { p_token: string }; Returns: Json };
+      revoke_invite_link: { Args: { p_group_id: string; p_link_id: string }; Returns: undefined };
       username_available: { Args: { p_username: string }; Returns: boolean };
     };
     Enums: {

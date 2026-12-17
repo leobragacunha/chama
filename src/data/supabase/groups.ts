@@ -97,7 +97,7 @@ export function createSupabaseGroups(getClient: () => ChamaSupabaseClient): Grou
 }
 
 /** Id do perfil de quem está logado (RPC my_profile_id, 0016); nulo se a conta foi excluída. */
-async function readMyProfileId(client: ChamaSupabaseClient): Promise<Id | null> {
+export async function readMyProfileId(client: ChamaSupabaseClient): Promise<Id | null> {
   const { data, error } = await client.rpc('my_profile_id');
   if (error) throw translateError(error);
   return data;
