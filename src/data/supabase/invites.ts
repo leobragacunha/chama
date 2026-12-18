@@ -12,7 +12,7 @@ import { DomainError } from '@/domain/errors';
 import type { ChamaSupabaseClient } from './client';
 import type { Json } from './database.types';
 import { translateError } from './errors';
-import { readMyProfileId } from './groups';
+import { readMyRole } from './memberships';
 
 export function createSupabaseInvites(getClient: () => ChamaSupabaseClient): InvitePort {
   return {
@@ -68,19 +68,7 @@ export function createSupabaseInvites(getClient: () => ChamaSupabaseClient): Inv
 
 /** Não membro → NOT_A_MEMBER; membro que não é organizador → FORBIDDEN. */
 async function assertOrganizer(client: ChamaSupabaseClient, groupId: Id): Promise<void> {
-  const myProfileId = await readMyProfileId(client);
-  if (!myProfileId) throw new DomainError('NOT_A_MEMBER');
-
-  const { data, error } = await client
-    .from('memberships')
-    .select('role')
-    .eq('group_id', groupId)
-    .eq('profile_id', myProfileId)
-    .eq('status', 'active')
-    .maybeSingle();
-  if (error) throw translateError(error);
-  if (!data) throw new DomainError('NOT_A_MEMBER');
-  if (data.role !== 'organizer') throw new DomainError('FORBIDDEN');
+  if ((await readMyRole(client, groupId)) !== 'organizer') throw new DomainError('FORBIDDEN');
 }
 
 function toInviteLink(row: {

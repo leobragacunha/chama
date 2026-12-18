@@ -3,7 +3,8 @@
 // tests/e2e/invite-link.spec.ts (T059).
 //
 // Só organizadores: a página inicial do grupo só mostra o caminho para eles, e quem decide de verdade
-// é o banco (jogador recebe FORBIDDEN da porta e vê a mensagem).
+// é o banco (jogador recebe FORBIDDEN da porta e vê a mensagem; quem não é membro vê a página "sem
+// acesso", T070).
 //
 // Revogar pede uma segunda confirmação na própria linha: um toque sem querer, no celular, desligaria
 // um link que a turma já recebeu. Não usamos o `confirm()` do navegador: ele trava a página e não
@@ -12,7 +13,9 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import type { Id, InviteLink } from '@/data/ports';
 import { Button } from '@/components/ui/button';
+import { isDomainError } from '@/domain/errors';
 import { useGroup } from '@/app/hooks/useGroups';
+import { NoAccessPage } from '@/app/routes/no-access';
 import { useCreateInviteLink, useInviteLinks, useRevokeInviteLink } from '@/app/hooks/useInvites';
 import { groupPath, invitePath } from '@/app/routes/paths';
 import { common, errorMessage, inviteLinksTexts, pageTitles } from '@/app/strings/pt-BR';
@@ -32,6 +35,8 @@ export function GroupInvitesPage() {
   const group = useGroup(groupId);
   const links = useInviteLinks(groupId);
   const create = useCreateInviteLink(groupId);
+
+  if (isDomainError(links.error, 'NOT_A_MEMBER')) return <NoAccessPage />;
 
   const active = links.data?.filter((link) => link.revokedAt === null) ?? [];
   const revoked = links.data?.filter((link) => link.revokedAt !== null) ?? [];

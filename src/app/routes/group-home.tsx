@@ -8,10 +8,12 @@
 // mostrar um caminho que daria FORBIDDEN.
 //
 // Quem não é membro ativo (ou abre um grupo que não existe) recebe NOT_A_MEMBER da porta (T121) e vê
-// a mesma mensagem, sem nenhum dado do grupo (FR-023).
+// a página "sem acesso" (T070), a mesma nos dois casos e sem nenhum dado do grupo (FR-023).
 import { Link, useParams } from 'react-router';
 import type { GroupDetail } from '@/data/ports';
+import { isDomainError } from '@/domain/errors';
 import { useGroup } from '@/app/hooks/useGroups';
+import { NoAccessPage } from '@/app/routes/no-access';
 import { groupSectionPaths, MY_GROUPS_PATH } from '@/app/routes/paths';
 import { common, errorMessage, groupHomeTexts, roleLabels } from '@/app/strings/pt-BR';
 
@@ -21,6 +23,8 @@ export function GroupHomePage() {
   // A rota /grupos/:groupId garante o parâmetro.
   const { groupId = '' } = useParams();
   const group = useGroup(groupId);
+
+  if (isDomainError(group.error, 'NOT_A_MEMBER')) return <NoAccessPage />;
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-6">

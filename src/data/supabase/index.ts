@@ -2,19 +2,14 @@
 //
 // Cada história de usuário troca um marcador `notImplemented(...)` pela implementação real:
 //   auth → T044 (feita) · groups → T053, T121 (feitas) · invites → T062 (links, feita), T079
-//   (convite direto) · membership → T067, T078, T085
+//   (convite direto) · membership → T067 (lista e detalhe, feita), T078, T085
 //   account → T091 · modalityConfig → T102 · deletion → T109
-import type {
-  AccountPort,
-  DataPorts,
-  DeletionPort,
-  MembershipPort,
-  ModalityConfigPort,
-} from '@/data/ports';
+import type { AccountPort, DataPorts, DeletionPort, ModalityConfigPort } from '@/data/ports';
 import { createSupabaseAuth } from './auth';
 import { getSupabaseClient } from './client';
 import { createSupabaseGroups } from './groups';
 import { createSupabaseInvites } from './invites';
+import { createSupabaseMemberships } from './memberships';
 
 /**
  * Cada adaptador recebe `getSupabaseClient` (a função, não o cliente): o cliente só é criado no
@@ -25,7 +20,7 @@ export function createSupabasePorts(): DataPorts {
     auth: createSupabaseAuth(getSupabaseClient),
     account: notImplemented<AccountPort>('AccountPort', 'T091'),
     groups: createSupabaseGroups(getSupabaseClient),
-    membership: notImplemented<MembershipPort>('MembershipPort', 'T067, T078, T085'),
+    membership: createSupabaseMemberships(getSupabaseClient),
     invites: createSupabaseInvites(getSupabaseClient),
     modalityConfig: notImplemented<ModalityConfigPort>('ModalityConfigPort', 'T102'),
     deletion: notImplemented<DeletionPort>('DeletionPort', 'T109'),

@@ -114,6 +114,12 @@ export interface CreateTestUserOptions {
   name?: string;
   /** `null` = conta sem nome de usuário. Padrão: um nome único `it_<aleatório>`. */
   username?: string | null;
+  /**
+   * `false` = só cria a conta, sem fazer login (o `client` fica SEM sessão). Para contas que só
+   * precisam existir como dados (ex.: um ex-membro na lista). O Auth local limita os logins a 30 a
+   * cada 5 minutos para a suíte inteira; criar a conta pelo admin não conta. Padrão: `true`.
+   */
+  signIn?: boolean;
 }
 
 /**
@@ -161,11 +167,13 @@ export async function createTestUser(options: CreateTestUserOptions = {}): Promi
   }
 
   const client = anonClient();
-  const { error: signInError } = await client.auth.signInWithPassword({
-    email,
-    password: TEST_PASSWORD,
-  });
-  if (signInError) throw new Error(`createTestUser: falha no login: ${signInError.message}`);
+  if (options.signIn !== false) {
+    const { error: signInError } = await client.auth.signInWithPassword({
+      email,
+      password: TEST_PASSWORD,
+    });
+    if (signInError) throw new Error(`createTestUser: falha no login: ${signInError.message}`);
+  }
 
   return {
     authUserId,

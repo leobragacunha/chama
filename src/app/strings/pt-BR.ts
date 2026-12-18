@@ -245,6 +245,26 @@ export const inviteLinksTexts = {
   backToGroup: 'Voltar para o grupo',
 } as const;
 
+/** Lista de membros do grupo (T069). Rótulos = contrato com o E2E (tests/e2e/group-members.spec.ts). */
+export const membersTexts = {
+  list: 'Membros do grupo',
+  // FR-028: entrou e ainda não teve as notas revisadas por um organizador.
+  unrated: 'Não avaliado',
+  backToGroup: 'Voltar para o grupo',
+} as const;
+
+/**
+ * Página "sem acesso" (T070), para grupo de que a pessoa não participa OU que não existe. O texto é
+ * o MESMO nos dois casos, para não revelar se o grupo existe (FR-023, SC-007). Rótulos = contrato
+ * com o E2E (tests/e2e/no-access.spec.ts).
+ */
+export const noAccessTexts = {
+  title: 'Sem acesso',
+  description:
+    'Você não tem acesso a este grupo. Para entrar, peça a um organizador o link de convite.',
+  backToMyGroups: 'Ir para Meus grupos',
+} as const;
+
 /** Cabeçalho da área logada (T048). */
 export const headerTexts = {
   signOut: 'Sair',

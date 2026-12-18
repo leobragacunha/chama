@@ -39,7 +39,7 @@ interface GroupPort {
 }
 
 interface MembershipPort {
-  listMembers(groupId: Id): Promise<MemberSummary[]>;        // ativos + papel (FR-022)
+  listMembers(groupId: Id): Promise<MemberSummary[]>;        // ativos + papel (FR-022) + isUnrated (FR-028)
   getMember(groupId: Id, membershipId: Id): Promise<MemberDetail>;
   setRole(groupId: Id, membershipId: Id, role: Role): Promise<void>;           // FR-019, FR-010
   removeMember(groupId: Id, membershipId: Id): Promise<void>;                  // FR-021

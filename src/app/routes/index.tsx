@@ -15,6 +15,7 @@ import { DEFAULT_AFTER_SIGN_IN } from '@/app/routes/redirect';
 import { ForgotPasswordPage } from '@/app/routes/forgot-password';
 import { GroupHomePage } from '@/app/routes/group-home';
 import { GroupInvitesPage } from '@/app/routes/group-invites';
+import { GroupMembersPage } from '@/app/routes/group-members';
 import { NewGroupPage } from '@/app/routes/group-new';
 import { MyGroupsPage } from '@/app/routes/groups';
 import { InvitePage } from '@/app/routes/invite';
@@ -43,7 +44,7 @@ export const routes: RouteObject[] = [
       { path: '/grupos', element: <MyGroupsPage /> },
       { path: '/grupos/novo', element: <NewGroupPage /> },
       { path: '/grupos/:groupId', element: <GroupHomePage /> },
-      { path: '/grupos/:groupId/membros', element: <PlaceholderPage title={pageTitles.members} /> },
+      { path: '/grupos/:groupId/membros', element: <GroupMembersPage /> },
       {
         path: '/grupos/:groupId/membros/:membershipId',
         element: <PlaceholderPage title={pageTitles.member} />,

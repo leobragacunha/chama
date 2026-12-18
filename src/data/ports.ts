@@ -104,6 +104,11 @@ export interface MemberSummary {
   username: string | null;
   avatarUrl: string | null;
   role: Role;
+  /**
+   * Ainda "não avaliado" em ALGUMA modalidade do grupo (FR-028). Na lista, para a marca aparecer
+   * sem buscar o detalhe de cada membro; o detalhe diz em qual modalidade (MemberModalityProfile).
+   */
+  isUnrated: boolean;
 }
 
 /** Nota de um atributo. Sempre inteira e dentro da escala da modalidade (FR-029a). */
