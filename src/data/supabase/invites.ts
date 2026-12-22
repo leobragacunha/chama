@@ -1,13 +1,21 @@
-// InvitePort com o Supabase — parte de links (T062). Contrato: src/data/ports.ts e
-// contracts/data-layer.md. Testes: tests/integration/invites/invite-links.test.ts (T058).
+// InvitePort com o Supabase — links (T062) e convite direto (T079). Contrato: src/data/ports.ts e
+// contracts/data-layer.md. Testes: tests/integration/invites/invite-links.test.ts (T058) e
+// tests/integration/membership/direct-invites.test.ts (T073).
 //
-// Gerar, revogar, prévia e aceite passam pelas RPCs da 0017 (T061), que aplicam as regras no banco
-// e recusam com 'chama:<CÓDIGO>' (o tradutor de erros transforma em DomainError). A listagem lê a
-// tabela direto: o RLS (invite_links_select_organizers) só mostra os links a organizadores.
+// LINKS: gerar, revogar, prévia e aceite passam pelas RPCs da 0017 (T061), que aplicam as regras no
+// banco e recusam com 'chama:<CÓDIGO>' (o tradutor de erros transforma em DomainError). A listagem
+// lê a tabela direto: o RLS (invite_links_select_organizers) só mostra os links a organizadores.
 //
-// O convite direto (US5) ainda não existe: os métodos lançam um erro de DESENVOLVIMENTO que diz a
-// tarefa que vai implementá-los, como os marcadores de src/data/supabase/index.ts.
-import type { Id, InviteLink, InvitePort, InvitePreview } from '@/data/ports';
+// CONVITE DIRETO: tudo pelas RPCs da 0019 (T077). Até a lista do convidado é RPC: ele precisa do
+// nome do grupo, mas o RLS não o deixa ler `groups` (princípio V).
+import type {
+  AccountMatch,
+  DirectInvite,
+  Id,
+  InviteLink,
+  InvitePort,
+  InvitePreview,
+} from '@/data/ports';
 import { DomainError } from '@/domain/errors';
 import type { ChamaSupabaseClient } from './client';
 import type { Json } from './database.types';
@@ -59,10 +67,48 @@ export function createSupabaseInvites(getClient: () => ChamaSupabaseClient): Inv
       return toAcceptResult(data);
     },
 
-    findAccountForInvite: notImplemented('findAccountForInvite'),
-    sendDirectInvite: notImplemented('sendDirectInvite'),
-    listMyPendingDirectInvites: notImplemented('listMyPendingDirectInvites'),
-    respondDirectInvite: notImplemented('respondDirectInvite'),
+    async findAccountForInvite(groupId, identifier) {
+      const { data, error } = await getClient().rpc('find_account_for_invite', {
+        p_group_id: groupId,
+        p_identifier: identifier,
+      });
+      if (error) throw translateError(error); // jogador → FORBIDDEN; não membro → NOT_A_MEMBER
+      return toAccountMatch(data);
+    },
+
+    async sendDirectInvite(groupId, profileId, role) {
+      const client = getClient();
+      const { data, error } = await client.rpc('send_direct_invite', {
+        p_group_id: groupId,
+        p_profile_id: profileId,
+        p_role: role,
+      });
+      if (error) throw translateError(error); // ALREADY_MEMBER, FORBIDDEN, NOT_A_MEMBER
+
+      // A RPC devolve só o convite; o nome do grupo vem da tabela (o organizador a lê pelo RLS).
+      const { data: group, error: groupError } = await client
+        .from('groups')
+        .select('name')
+        .eq('id', data.group_id)
+        .single();
+      if (groupError) throw translateError(groupError);
+
+      return toDirectInvite({ ...data, group_name: group.name });
+    },
+
+    async listMyPendingDirectInvites() {
+      const { data, error } = await getClient().rpc('list_my_pending_direct_invites');
+      if (error) throw translateError(error);
+      return data.map(toDirectInvite);
+    },
+
+    async respondDirectInvite(inviteId, accept) {
+      const { error } = await getClient().rpc('respond_direct_invite', {
+        p_invite_id: inviteId,
+        p_accept: accept,
+      });
+      if (error) throw translateError(error); // INVITE_INVALID, ALREADY_MEMBER
+    },
   };
 }
 
@@ -112,13 +158,34 @@ function toAcceptResult(data: Json): { groupId: Id; reactivated: boolean } {
   throw new Error('accept_invite_link devolveu uma resposta em formato inesperado.');
 }
 
-function isRecord(value: Json): value is { [key: string]: Json | undefined } {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+/** Nenhuma conta com esse e-mail ou nome de usuário: null (é resposta prevista, não erro). */
+function toAccountMatch(data: Json): AccountMatch | null {
+  if (data === null) return null;
+  if (isRecord(data) && typeof data.profile_id === 'string' && typeof data.name === 'string') {
+    // O bucket de fotos ainda não existe (T089); a T091 converte avatar_path em endereço.
+    return { profileId: data.profile_id, name: data.name, avatarUrl: null };
+  }
+  throw new Error('find_account_for_invite devolveu uma resposta em formato inesperado.');
 }
 
-/** Método do convite direto (US5), ainda não implementado: erro de desenvolvimento, não DomainError. */
-function notImplemented(method: string): () => never {
-  return () => {
-    throw new Error(`InvitePort.${method} ainda não implementado (T079).`);
+function toDirectInvite(row: {
+  id: string;
+  group_id: string;
+  group_name: string;
+  role: DirectInvite['role'];
+  status: DirectInvite['status'];
+  created_at: string;
+}): DirectInvite {
+  return {
+    id: row.id,
+    groupId: row.group_id,
+    groupName: row.group_name,
+    role: row.role,
+    status: row.status,
+    createdAt: row.created_at,
   };
+}
+
+function isRecord(value: Json): value is { [key: string]: Json | undefined } {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

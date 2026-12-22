@@ -1,16 +1,22 @@
-// MembershipPort com o Supabase — lista e detalhe de membros (T067). Contrato: src/data/ports.ts e
-// contracts/data-layer.md. Testes: tests/integration/membership/member-port.test.ts.
+// MembershipPort com o Supabase — lista e detalhe de membros (T067); papéis, remoção e edição de
+// participação (T078). Contrato: src/data/ports.ts e contracts/data-layer.md. Testes:
+// tests/integration/membership/member-port.test.ts, roles-removal.test.ts (T072) e
+// participation.test.ts (T074).
 //
-// Leitura direta nas tabelas, com o RLS decidindo o que cada pessoa vê (0009: só membros ativos
-// leem os vínculos, perfis e notas do grupo). Duas regras ficam AQUI, porque o RLS não as cobre:
+// LER: direto nas tabelas, com o RLS decidindo o que cada pessoa vê (0009: só membros ativos leem
+// os vínculos, perfis e notas do grupo). Duas regras ficam AQUI, porque o RLS não as cobre:
 //   - quem não é membro ativo recebe NOT_A_MEMBER (o RLS só devolveria uma lista vazia);
 //   - a lista mostra só os vínculos ATIVOS. O RLS deixa ler também os inativos, de propósito: o
 //     histórico de partidas vai precisar deles (decisão da T066).
 //
+// ALTERAR: só pelas RPCs da 0018 (set_member_role, remove_member, update_participation). Quem pode,
+// o último organizador e a validação das notas são decididos lá; o adaptador só traduz nomes
+// (camelCase ↔ snake_case) e erros (chama:<CÓDIGO> → DomainError).
+//
 // O e-mail nunca é pedido ao banco: a coluna profiles.email nem é liberada para leitura (T024).
 //
-// Promover, remover, sair e editar participação são das US5 e US6: lançam um erro de
-// DESENVOLVIMENTO que diz a tarefa, como os marcadores de src/data/supabase/index.ts.
+// Sair do grupo é da US6: lança um erro de DESENVOLVIMENTO que diz a tarefa, como os marcadores
+// de src/data/supabase/index.ts.
 import type { Id, MemberDetail, MembershipPort, MemberSummary, Role } from '@/data/ports';
 import { DomainError } from '@/domain/errors';
 import type { ChamaSupabaseClient } from './client';
@@ -21,7 +27,7 @@ import { readMyProfileId } from './groups';
 const PROFILE_COLUMNS = 'id, name, username, avatar_path';
 
 export function createSupabaseMemberships(getClient: () => ChamaSupabaseClient): MembershipPort {
-  return {
+  const port: MembershipPort = {
     async listMembers(groupId) {
       const client = getClient();
       await readMyRole(client, groupId);
@@ -88,11 +94,44 @@ export function createSupabaseMemberships(getClient: () => ChamaSupabaseClient):
       return detail;
     },
 
-    setRole: notImplemented('setRole', 'T078'),
-    removeMember: notImplemented('removeMember', 'T078'),
+    async setRole(groupId, membershipId, role) {
+      const { error } = await getClient().rpc('set_member_role', {
+        p_group_id: groupId,
+        p_membership_id: membershipId,
+        p_role: role,
+      });
+      if (error) throw translateError(error);
+    },
+
+    async removeMember(groupId, membershipId) {
+      const { error } = await getClient().rpc('remove_member', {
+        p_group_id: groupId,
+        p_membership_id: membershipId,
+      });
+      if (error) throw translateError(error);
+    },
+
     leaveGroup: notImplemented('leaveGroup', 'T085'),
-    updateParticipation: notImplemented('updateParticipation', 'T078'),
+
+    async updateParticipation(groupId, membershipId, input) {
+      const { error } = await getClient().rpc('update_participation', {
+        p_group_id: groupId,
+        p_membership_id: membershipId,
+        p_group_modality_id: input.groupModalityId,
+        // Ausente = não mexe (a RPC trata o parâmetro omitido como nulo).
+        p_position: input.position,
+        p_ratings: input.ratings?.map((rating) => ({
+          attribute_id: rating.attributeId,
+          value: rating.value,
+        })),
+      });
+      if (error) throw translateError(error);
+
+      // A RPC não devolve o membro: lê o detalhe já atualizado, pelo mesmo caminho da tela.
+      return port.getMember(groupId, membershipId);
+    },
   };
+  return port;
 }
 
 /**

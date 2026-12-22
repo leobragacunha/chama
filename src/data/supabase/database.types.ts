@@ -642,9 +642,73 @@ export type Database = {
         Args: { pct: number; scale_max: number; scale_min: number };
         Returns: number;
       };
+      find_account_for_invite: {
+        Args: { p_group_id: string; p_identifier: string };
+        Returns: Json;
+      };
+      list_my_pending_direct_invites: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          created_at: string;
+          group_id: string;
+          group_name: string;
+          id: string;
+          role: Database['public']['Enums']['member_role'];
+          status: Database['public']['Enums']['invite_status'];
+        }[];
+      };
       my_profile_id: { Args: Record<PropertyKey, never>; Returns: string };
       preview_invite: { Args: { p_token: string }; Returns: Json };
+      remove_member: {
+        Args: { p_group_id: string; p_membership_id: string };
+        Returns: undefined;
+      };
+      respond_direct_invite: {
+        Args: { p_accept: boolean; p_invite_id: string };
+        Returns: undefined;
+      };
       revoke_invite_link: { Args: { p_group_id: string; p_link_id: string }; Returns: undefined };
+      send_direct_invite: {
+        Args: {
+          p_group_id: string;
+          p_profile_id: string;
+          p_role: Database['public']['Enums']['member_role'];
+        };
+        Returns: {
+          created_at: string;
+          group_id: string;
+          id: string;
+          invited_by: string;
+          invitee_profile_id: string;
+          role: Database['public']['Enums']['member_role'];
+          status: Database['public']['Enums']['invite_status'];
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'direct_invites';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      set_member_role: {
+        Args: {
+          p_group_id: string;
+          p_membership_id: string;
+          p_role: Database['public']['Enums']['member_role'];
+        };
+        Returns: undefined;
+      };
+      update_participation: {
+        Args: {
+          p_group_id: string;
+          p_group_modality_id: string;
+          p_membership_id: string;
+          p_position?: string;
+          p_ratings?: Json;
+        };
+        Returns: undefined;
+      };
       username_available: { Args: { p_username: string }; Returns: boolean };
     };
     Enums: {
